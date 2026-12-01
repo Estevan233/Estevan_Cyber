@@ -93,6 +93,14 @@ menu:
       params:
         desc: 记录情绪，回顾日常，照顾自己
         icon: ask
+    - identifier: tools-interview
+      name: 面试题库
+      url: /interview/
+      parent: tools
+      weight: 4
+      params:
+        desc: 项目汇报、技术练习与浏览器本地复盘
+        icon: ask
     - identifier: tools-site
       name: 工具站
       url: https://tools.estevancyber.net/

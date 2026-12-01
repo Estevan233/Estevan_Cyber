@@ -7,6 +7,9 @@ done:
   - name: Knowledge Agent 问答系统
     desc: 基于博客 Markdown 的站内知识问答，FastAPI + LLM 本地检索，Tavily 联网补充。
     url: /ask/
+  - name: 项目现场与面试题库
+    desc: 汇报 Agent 工程与嵌入式软件项目，练习 C、链表、Shell 和底层原理，保存面试复盘。
+    url: /interview/
   - name: 饭卜卜 Eat-What 小程序
     desc: 微信小程序餐食推荐：uni-app + FastAPI + CloudBase 云托管，纯规则引擎加端侧 AI 降级增强。
     url: https://github.com/Estevan233/Eat-What
