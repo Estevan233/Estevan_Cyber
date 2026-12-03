@@ -290,6 +290,75 @@
   .header-actions { gap: .3rem; }
   .profile-control select { max-width: 6.2rem; }
 }
+
+.feishu-exhibit-actions {
+  display: grid; grid-template-columns: minmax(max-content, auto) 1fr; align-items: baseline;
+  gap: .35rem 1rem; padding: .65rem 1rem; border: 1px solid var(--line); border-top: 0; background: var(--sheet);
+}
+.feishu-exhibit-actions div { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; }
+.feishu-exhibit-actions small { grid-column: 2; color: var(--muted); }
+.feishu-form small { color: var(--muted); }
+.robot-exhibit { align-self: center; width: 100%; }
+.robot-map {
+  border: 1px solid var(--line); padding: clamp(.85rem, 2.2vw, 1.65rem);
+  background: var(--sheet); box-shadow: .25rem .25rem 0 #e2e7dc;
+}
+.robot-map header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .8rem; }
+.robot-map header span { color: var(--muted); font-size: .79rem; }
+.robot-map h2 { margin: 0; font-size: clamp(1rem, 2vw, 1.4rem); }
+.robot-map h2 code, .robot-step pre { font-family: var(--mono); }
+.robot-track {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .16rem; padding: 0;
+  margin: .85rem 0; list-style: none; font-size: .82rem; text-align: center;
+}
+.robot-track li { position: relative; padding: .3rem .05rem; color: #3e4b43; background: #edf0e9; border-bottom: 2px solid #b7c5b7; }
+.robot-track li[aria-current="step"] { background: #2b4035; color: #fffdf4; border-color: #2b4035; font-weight: 650; }
+.robot-step { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--line); }
+.robot-step h3 { margin: 0; font-size: clamp(1.1rem, 2.1vw, 1.5rem); }
+.robot-step h3:focus-visible { outline-offset: 2px; }
+.robot-step pre, .study-recall pre {
+  margin: .6rem 0; padding: .55rem .75rem; background: #f0eee6; color: var(--ink);
+  white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55;
+}
+.robot-step p { margin: .45rem 0 .8rem; max-width: 74ch; color: #48564c; font-size: .9rem; }
+.robot-choices, .robot-history { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.robot-history { margin-top: .45rem; min-height: 2.25rem; }
+.robot-history button { padding: .22rem .5rem; font-size: .82rem; }
+.robot-http, .robot-media { margin-top: .55rem; border-top: 1px solid var(--line); padding: .45rem .15rem 0; }
+.robot-http summary, .robot-media summary, .study-vault summary, .study-recall summary { cursor: pointer; font-weight: 620; }
+.robot-http p, .robot-media p { margin: .45rem 0; font-size: .86rem; }
+.robot-media-grid, .study-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.robot-media-grid section { border: 1px solid var(--line); background: var(--sheet); padding: .6rem; }
+.robot-media-grid input, .study-intro input { display: block; width: 100%; margin: .45rem 0; font: inherit; font-size: .85rem; }
+.robot-media-grid :is(img, video) { width: 100%; margin-top: .55rem; max-height: 19rem; object-fit: contain; }
+.robot-file-status { display: block; overflow-wrap: anywhere; font-size: .8rem; color: var(--muted); }
+.study-intro { padding: .8rem 1rem; background: #eef1e9; border-left: 3px solid var(--green); }
+.study-intro h3, .study-map h4, .study-recall h4 { margin: 0 0 .3rem; }
+.study-intro p { margin: .25rem 0 .6rem; }
+#interview-dialog #study-files { padding: .25rem; background: transparent; border: 0; }
+.study-vault, .study-map, .study-recall { border: 1px solid var(--line); padding: .85rem; margin-top: .65rem; }
+.study-results, .study-related { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .55rem; }
+.study-results button, .study-sections button, .study-related button { overflow-wrap: anywhere; min-width: 0; text-align: left; }
+.study-results [aria-pressed="true"], .study-sections [aria-current="true"] { background: #2b4035; color: #fffdf4; border-color: #2b4035; }
+.study-map-head { border-bottom: 1px solid var(--line); padding-bottom: .5rem; overflow-wrap: anywhere; }
+.study-map-head small, .study-comparison small { color: var(--muted); }
+.study-sections { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem .85rem; padding: .3rem 0; }
+.study-sections li { position: relative; max-width: 100%; }
+.study-sections li + li::before { content: ''; width: .65rem; height: 1px; position: absolute; top: 50%; right: 100%; background: #a3b29f; }
+.study-related { padding-top: .6rem; border-top: 1px solid var(--line); }
+.study-related b { font-size: .87rem; }
+.study-recall h4 { overflow-wrap: anywhere; }
+.study-recall details { margin: .55rem 0; }
+.study-recall pre { max-height: 16rem; overflow: auto; font: .86rem/1.65 var(--sans); }
+.study-comparison article { min-width: 0; border-top: 1px solid var(--line); margin-top: .6rem; }
+.study-comparison h5 { margin: .45rem 0 .15rem; overflow-wrap: anywhere; }
+.study-references { font-size: .8rem; }
+.study-references a { text-decoration: underline; text-underline-offset: .17rem; }
+@media (max-width: 560px) {
+  .feishu-exhibit-actions, .robot-media-grid, .study-comparison { grid-template-columns: 1fr; }
+  .feishu-exhibit-actions small { grid-column: 1; }
+  .robot-track { font-size: .72rem; }
+}
 </style>
 </head>
 <body>
@@ -306,7 +375,7 @@
     <div class="setting-row"><span>13 分钟计时</span><span id="timer-display">00:00</span></div>
     <div class="setting-actions"><button id="timer-start">开始计时</button><button id="timer-reset">重置</button><button id="fullscreen">全屏</button></div>
     <details class="speaker-notes"><summary>本节讲解要点</summary><div id="speaker-notes"></div></details>
-    <details class="speaker-notes" id="feishu-settings"><summary>本人演示用的飞书链接</summary><form id="feishu-form" class="feishu-form"><label for="feishu-link">链接保存在当前浏览器</label><input id="feishu-link" type="url" maxlength="1000" placeholder="https://…feishu.cn/…"><button type="submit">保存链接</button></form></details>
+    <details class="speaker-notes" id="feishu-settings"><summary>本人演示用的飞书链接</summary><form id="feishu-form" class="feishu-form"><label for="feishu-link">飞书多维表格</label><input id="feishu-link" type="url" maxlength="1000" placeholder="https://…feishu.cn/base/…"><label for="feishu-agent-link">飞书 Agent</label><input id="feishu-agent-link" type="url" maxlength="1000" placeholder="https://…larkoffice.com/base/agent/…"><small>链接保存在当前浏览器</small><button type="submit">保存链接</button></form></details>
     <p class="settings-help">← → 翻节 · Home 回到开头 · Esc 关闭<br>飞书与在线演示使用各自的登录状态。</p>
   </div></details>
   </div>
@@ -324,6 +393,7 @@
   </header>
   <div class="interview-tabs" aria-label="面试工具">
     <button type="button" id="answer-tab" aria-pressed="true">答题速查</button>
+    <button type="button" id="study-tab" aria-pressed="false">笔记练习</button>
     <button type="button" id="review-tab" aria-pressed="false">面试复盘</button>
   </div>
   <section id="answer-pane" aria-label="答题速查">
@@ -354,6 +424,41 @@
       <div id="agent-lookup-result" hidden></div>
     </section>
   </section>
+  <section id="study-pane" aria-labelledby="study-title" hidden>
+    <div class="study-intro">
+      <h3 id="study-title" tabindex="-1">把自己的笔记变成练习</h3>
+      <p>选几篇 Markdown，用章节图找线索，先回忆再对照原文。</p>
+      <label for="study-files">导入 Markdown</label>
+      <input id="study-files" type="file" accept=".md,.markdown" multiple>
+      <p class="storage-note">导入内容保存在当前浏览器。联网查证只发送你在答题区提交的问题。</p>
+    </div>
+    <details class="study-vault"><summary>连接 Obsidian</summary>
+      <form id="study-vault-form" class="review-form">
+        <label>库名称<input name="vault" maxlength="100" placeholder="Obsidian 左下角显示的库名称"></label>
+        <p class="storage-note">保存后可从笔记卡打开 Obsidian 原文。复盘可在“面试复盘”中导出 Markdown，再放回库里。</p>
+        <button class="interview-button" type="submit">保存库名称</button>
+      </form>
+    </details>
+    <p id="study-status" role="status" class="interview-status"></p>
+    <div id="study-library" hidden>
+      <label for="study-search">按标题或关键词找原文</label>
+      <input id="study-search" type="search" maxlength="120" autocomplete="off" placeholder="例如：ROS2 DDS、二级指针">
+      <div id="study-results" class="study-results" aria-label="匹配笔记"></div>
+      <div id="study-map" class="study-map" aria-label="笔记结构与链接"></div>
+      <section id="study-recall" class="study-recall" aria-label="闭卷回忆" hidden>
+        <h4 id="study-prompt"></h4>
+        <label for="study-recall-answer">先写下你记得的要点</label>
+        <textarea id="study-recall-answer" rows="3" maxlength="2000"></textarea>
+        <details id="study-source"><summary>对照笔记原文</summary><pre id="study-excerpt"></pre></details>
+        <details id="study-compare" hidden><summary>并排核对相关笔记</summary><div class="study-comparison"></div></details>
+        <div class="answer-actions">
+          <button id="study-capture" class="interview-primary" type="button">整理到复盘</button>
+          <button id="study-lookup" class="interview-button" type="button">去答题区补充查证</button>
+        </div>
+      </section>
+    </div>
+    <p class="study-references"><a href="https://help.obsidian.md/Extending+Obsidian/Obsidian+URI" target="_blank" rel="noopener noreferrer">Obsidian URI</a> · <a href="https://help.obsidian.md/Plugins/Graph+view" target="_blank" rel="noopener noreferrer">笔记关系图</a> · <a href="https://www.learningscientists.org/retrieval-practice" target="_blank" rel="noopener noreferrer">主动回忆</a></p>
+  </section>
   <section id="review-pane" aria-label="面试复盘" hidden>
     <p class="storage-note">记录保存在当前浏览器。导出后可以在其他设备查看。</p>
     <form id="review-form" class="review-form">
@@ -365,7 +470,7 @@
         <textarea id="review-research-answer" name="researchAnswer" maxlength="12000" rows="5"></textarea>
         <button type="button" class="interview-button" id="review-clear-research">清空答案</button>
       </details>
-      <div class="review-actions"><button type="submit" class="interview-primary">保存记录</button><button type="button" class="interview-button" id="review-export">导出 Markdown</button></div>
+      <div class="review-actions"><button type="submit" class="interview-primary">保存记录</button><button type="button" class="interview-button" id="review-export">导出 Markdown</button><button type="button" class="interview-button" id="review-discard" hidden>放弃草稿</button></div>
     </form>
     <label for="review-search" class="review-search-label">查找复盘</label>
     <input type="search" id="review-search" placeholder="按问题、答案或来源搜索" autocomplete="off" maxlength="240">
@@ -1363,6 +1468,7 @@ function mountInterviewReview(dialog, getProfile) {
   const list = dialog.querySelector('#review-list');
   const status = dialog.querySelector('#review-status');
   const exportButton = dialog.querySelector('#review-export');
+  const discard = dialog.querySelector('#review-discard');
   const search = dialog.querySelector('#review-search');
   const researchEditor = dialog.querySelector('#review-research-editor');
   const fields = {
@@ -1380,6 +1486,7 @@ function mountInterviewReview(dialog, getProfile) {
   const profileLabel = value => value === 'embedded' ? '嵌入式' : value === 'agent' ? 'Agent' : String(value || '通用');
   const currentProfile = () => String(getProfile() || 'agent');
   const announce = message => { status.textContent = message; };
+  const showDiscard = () => { discard.hidden = !Object.values(fields).some(field => field.value.trim()); };
   const makeId = () => globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function'
     ? globalThis.crypto.randomUUID()
     : 'review-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
@@ -1434,6 +1541,7 @@ function mountInterviewReview(dialog, getProfile) {
     fields.question.setCustomValidity('');
     form.removeAttribute('data-editing');
     researchEditor.open = false;
+    showDiscard();
   }
 
   function beginEdit(record) {
@@ -1445,6 +1553,7 @@ function mountInterviewReview(dialog, getProfile) {
     fields.researchAnswer.value = typeof record.research?.answer === 'string' ? record.research.answer : '';
     researchEditor.open = Boolean(fields.researchAnswer.value);
     fields.question.setCustomValidity('');
+    showDiscard();
     fields.actual.focus();
     announce('正在编辑旧记录。提交后更新该条记录，不会新增；选择其他题目可开始新记录。');
   }
@@ -1634,6 +1743,7 @@ function mountInterviewReview(dialog, getProfile) {
       if (editing && editing.profile !== currentProfile()) resetEditor();
     }
     render();
+    showDiscard();
     if (loaded && readable) {
       announce('当前仅显示' + profileLabel(currentProfile()) + '方向，共 ' + visibleRecords().length
         + ' 条；全部方向 ' + records.length + '/100 条。记录仅保存在此浏览器，请定期导出备份。');
@@ -1643,7 +1753,20 @@ function mountInterviewReview(dialog, getProfile) {
   function capture(question) {
     resetEditor();
     fields.question.value = String(question || '');
+    showDiscard();
     announce('已填入问题。补写实际回答和改进点后提交，保存到当前方向的本地复盘。');
+  }
+
+  function captureStudy(question, actual, improvement) {
+    if (Object.values(fields).some(field => field.value.trim())) {
+      announce('当前复盘有内容。请先保存或结束当前编辑，再从“笔记练习”带入要点。');
+      return;
+    }
+    capture(question);
+    fields.actual.value = actual;
+    fields.improvement.value = improvement;
+    fields.improvement.focus();
+    announce('已带入闭卷回答和笔记摘录。核对改进要点后保存。');
   }
 
   function openRecord(id) {
@@ -1655,12 +1778,22 @@ function mountInterviewReview(dialog, getProfile) {
     const record = records.find(item => item.id === id && item.profile === currentProfile());
     if (record) {
       beginEdit(record);
+      showDiscard();
       fields.researchAnswer.focus();
     }
   }
 
+  form.addEventListener('input', showDiscard);
+  discard.addEventListener('click', () => {
+    if (!window.confirm('放弃当前表单的未保存改动？')) return;
+    resetEditor();
+    showDiscard();
+    fields.question.focus();
+    announce('已清空当前表单。');
+  });
+
   refresh();
-  return { capture, refresh, saveResearch, openRecord };
+  return { capture, captureStudy, refresh, saveResearch, openRecord };
 }
 
 function mountInterviewAgent(dialog, saveResearch, openRecord) {
@@ -1791,6 +1924,408 @@ function mountInterviewAgent(dialog, saveResearch, openRecord) {
   return { start, reset };
 }
 
+function studySections(markdown) {
+  const body = markdown.replace(/^\uFEFF/, '').replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, '');
+  const sections = [{ title: '概览', text: '' }];
+  let fence = '';
+  for (const line of body.split(/\r?\n/)) {
+    const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    const heading = !fence && line.match(/^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$/);
+    if (heading) sections.push({ title: heading[1].trim(), text: '' });
+    else sections.at(-1).text += line + '\n';
+    if (marker && !fence) fence = marker[1];
+    else if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = '';
+  }
+  return sections.filter(section => section.text.trim() || section.title !== '概览');
+}
+
+const studyFileStem = name => name.replace(/\.(md|markdown)$/i, '');
+
+function studyLinks(note, notes) {
+  const links = note.text.matchAll(/(?<!!)\[\[([^\]#|]+)(?:[#|][^\]]*)?\]\]/g);
+  const result = new Map();
+  for (const match of links) {
+    const target = studyFileStem(match[1].trim()).toLowerCase();
+    const name = target.split('/').at(-1);
+    const matches = notes.filter(entry => studyFileStem(entry.name).toLowerCase() === name);
+    const entry = matches.length === 1 && matches[0] !== note ? matches[0] : null;
+    if (entry) result.set(entry.name, entry);
+  }
+  return [...result.values()];
+}
+
+function mountInterviewStudy(dialog, { capture, prepareLookup }) {
+  const find = id => dialog.querySelector(`#${id}`);
+  const files = find('study-files');
+  const status = find('study-status');
+  const library = find('study-library');
+  const search = find('study-search');
+  const results = find('study-results');
+  const map = find('study-map');
+  const recall = find('study-recall');
+  const recallAnswer = find('study-recall-answer');
+  const vaultInput = find('study-vault-form').elements.namedItem('vault');
+  const storageKey = 'interview-study-v1';
+  const maxNotes = 40;
+  const maxNoteBytes = 160_000;
+  const maxLibraryChars = 600_000;
+  let data = { notes: [], vault: '' };
+  let activeName = '';
+  let activeSection = 0;
+  let prompt = '';
+  let subject = '';
+  let draft = '';
+
+  function node(tag, text = '', className = '') {
+    const item = document.createElement(tag);
+    item.textContent = text;
+    item.className = className;
+    return item;
+  }
+
+  function button(label, run, className = 'interview-button') {
+    const item = node('button', label, className);
+    item.type = 'button';
+    item.addEventListener('click', run);
+    return item;
+  }
+
+  function readSaved() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+      if (saved && Array.isArray(saved.notes) && typeof saved.vault === 'string'
+        && saved.notes.every(note => typeof note?.name === 'string' && typeof note?.text === 'string')) data = saved;
+    } catch { status.textContent = '当前浏览器无法读取已保存的笔记。'; }
+  }
+
+  function persist(next) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      data = next;
+      return true;
+    } catch {
+      status.textContent = '浏览器存储不可用或已满。已保存的笔记保留在原处。';
+      return false;
+    }
+  }
+
+  function select(note, index = 0) {
+    activeName = note.name;
+    activeSection = index;
+    render();
+    map.querySelector('.study-sections [aria-current="true"]')?.focus({ preventScroll: true });
+  }
+
+  function render() {
+    library.hidden = !data.notes.length;
+    if (library.hidden) return;
+    const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matching = data.notes.filter(note => {
+      const content = `${note.name}\n${note.text}`.toLowerCase();
+      return words.every(word => content.includes(word));
+    });
+    const note = matching.find(item => item.name === activeName) || matching[0];
+    results.replaceChildren();
+    map.replaceChildren();
+    recall.hidden = !note;
+    if (!note) {
+      results.append(node('p', '没有匹配笔记。可以试试原文里的关键词。'));
+      return;
+    }
+    if (activeName !== note.name) activeSection = 0;
+    activeName = note.name;
+    for (const item of matching) {
+      const choice = button(studyFileStem(item.name), () => select(item));
+      choice.setAttribute('aria-pressed', String(item === note));
+      results.append(choice);
+    }
+    const sections = studySections(note.text);
+    if (!sections[activeSection]) activeSection = 0;
+    const section = sections[activeSection];
+    const related = studyLinks(note, data.notes);
+    const header = node('div', '', 'study-map-head');
+    header.append(node('h4', studyFileStem(note.name)), node('small', `${sections.length} 个章节 · ${related.length} 篇已导入关联笔记`));
+    const actions = node('div', '', 'answer-actions');
+    if (data.vault) {
+      const open = node('a', '在 Obsidian 打开', 'interview-button');
+      open.href = `obsidian://open?${new URLSearchParams({ vault: data.vault, file: note.name })}`;
+      actions.append(open);
+    }
+    actions.append(button('移除笔记', () => {
+      if (!persist({ ...data, notes: data.notes.filter(item => item !== note) })) return;
+      status.textContent = `已从浏览器移除 ${note.name}。Obsidian 原文件仍在。`;
+      render();
+      (library.hidden ? files : results.querySelector('button') || search).focus();
+    }));
+    const list = node('ol', '', 'study-sections');
+    sections.forEach((item, index) => {
+      const row = node('li');
+      const choice = button(item.title, () => select(note, index));
+      if (item === section) choice.setAttribute('aria-current', 'true');
+      row.append(choice);
+      list.append(row);
+    });
+    map.append(header, list, actions);
+    if (related.length) {
+      const backlinks = node('div', '', 'study-related');
+      backlinks.append(node('b', '笔记链接'), ...related.map(item => button(studyFileStem(item.name), () => {
+        search.value = '';
+        select(item);
+      })));
+      map.append(backlinks);
+    }
+    const topic = section.title === '概览' ? studyFileStem(note.name) : section.title;
+    subject = topic;
+    const topicKey = topic.toLowerCase();
+    const comparison = find('study-compare');
+    const comparisons = [];
+    for (const other of data.notes) {
+      if (other === note) continue;
+      const options = studySections(other.text).filter(item => item.text.trim());
+      const exact = options.find(item => item.title.toLowerCase().includes(topicKey))
+        || options.find(item => item.text.toLowerCase().includes(topicKey));
+      const match = exact || (related.includes(other) ? options[0] : null);
+      if (match) comparisons.push({ note: other, section: match, priority: exact ? 1 : 0 });
+    }
+    comparisons.sort((a, b) => b.priority - a.priority);
+    const matches = comparisons.slice(0, 2);
+    comparison.hidden = !matches.length;
+    comparison.querySelector('.study-comparison').replaceChildren(...matches.map(({ note, section, priority }) => {
+      const card = node('article');
+      card.append(node('h5', `${studyFileStem(note.name)} › ${section.title}`),
+        node('small', priority ? '匹配当前主题' : '来自原文的笔记链接'), node('pre', section.text.trim().slice(0, 650)));
+      return card;
+    }));
+    const nextPrompt = `关于「${topic}」，我能复述哪些关键点？`.slice(0, 240);
+    if (nextPrompt !== prompt || find('study-excerpt').dataset.source !== `${note.name}:${activeSection}`) {
+      recallAnswer.value = '';
+      find('study-source').open = false;
+      comparison.open = false;
+    }
+    prompt = nextPrompt;
+    find('study-prompt').textContent = prompt;
+    const excerpt = section.text.trim();
+    find('study-excerpt').textContent = excerpt || '这一节只有标题。可从下一节找要点。';
+    find('study-excerpt').dataset.source = `${note.name}:${activeSection}`;
+    draft = [
+      `原文：${note.name} › ${section.title}`,
+      excerpt ? `待核对摘录：${excerpt.slice(0, 440)}` : '',
+      ...matches.map(({ note, section }) => `对照：${note.name} › ${section.title}\n${section.text.trim().slice(0, 340)}`),
+    ].filter(Boolean).join('\n\n').slice(0, 2000);
+  }
+
+  files.addEventListener('change', async () => {
+    const selected = [...files.files];
+    if (!selected.length) return;
+    files.disabled = true;
+    let imported = 0;
+    let skipped = 0;
+    try {
+      const pending = [];
+      for (const file of selected) {
+        if (!/\.(md|markdown)$/i.test(file.name) || file.size > maxNoteBytes || pending.length >= maxNotes) {
+          skipped += 1;
+          continue;
+        }
+        try {
+          const text = await file.text();
+          if (studySections(text).length) pending.push({ name: file.name, text });
+          else skipped += 1;
+        } catch { skipped += 1; }
+      }
+      const notes = new Map(data.notes.map(note => [note.name, note]));
+      let total = data.notes.reduce((sum, note) => sum + note.text.length, 0);
+      for (const entry of pending) {
+        const previous = notes.get(entry.name);
+        const nextTotal = total - (previous?.text.length || 0) + entry.text.length;
+        if (nextTotal > maxLibraryChars || (!previous && notes.size >= maxNotes)) {
+          skipped += 1;
+          continue;
+        }
+        notes.set(entry.name, entry);
+        total = nextTotal;
+        imported += 1;
+      }
+      if (imported && !persist({ ...data, notes: [...notes.values()] })) return;
+      status.textContent = skipped
+        ? `已导入 ${imported} 篇，跳过 ${skipped} 篇。请检查文件格式、内容和容量（每篇 160 KB，最多 40 篇，总计 60 万字符）。`
+        : `已导入 ${imported} 篇。再次导入同名文件会更新当前副本。`;
+      if (imported) {
+        search.value = '';
+        activeName = '';
+        render();
+      }
+    } finally {
+      files.value = '';
+      files.disabled = false;
+    }
+  });
+  find('study-vault-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const vault = vaultInput.value.trim();
+    if (!persist({ ...data, vault })) return;
+    status.textContent = vault ? '已保存库名称。选择笔记后可在 Obsidian 打开。' : '已清除保存的库名称。';
+    render();
+  });
+  search.addEventListener('input', render);
+  find('study-capture').addEventListener('click', () => capture(prompt, recallAnswer.value.trim(), draft));
+  find('study-lookup').addEventListener('click', () => {
+    prepareLookup(`请用一个例子解释「${subject}」的关键原理。`.slice(0, 240));
+  });
+  readSaved();
+  vaultInput.value = data.vault;
+  render();
+}
+
+const ROBOT_CHECKS = {
+  reachability: {
+    label: '链路', title: '机器人能 ping 通吗？', command: 'ping 10.0.1.41',
+    hint: '如果换成两台电脑直连，从两个方向都 ping 一次。单向成功要分别检查各端入站规则和回程路由。',
+    choices: [['通，检查组播路由', 'route'], ['不通，检查链路、IP、ARP', 'link']],
+  },
+  link: {
+    label: '链路', title: '从网线查到邻居表', command: 'ip link\nip addr\nip neigh\narping 10.0.1.41',
+    hint: '核对网口是否有链路、本机地址与网段设置，以及能否解析到对端 MAC。恢复后再进入路由检查。',
+    choices: [['回到可达性检查', 'reachability']],
+  },
+  route: {
+    label: '路由', title: '组播目标走 eth0 吗？', command: 'ip route get 239.255.0.1',
+    hint: '检查实际输出的 dev 和 src。该次连接机器人的是 eth0，其他机器要用自己的接口和源地址。',
+    choices: [['走 eth0，检查实到报文', 'capture'], ['走 eth1 / Wi-Fi，核对路由', 'wrongInterface']],
+  },
+  wrongInterface: {
+    label: '路由', title: '把组播发往直连机器人网口', command: 'sudo ip route add 239.255.0.0/16 dev eth0 src 10.0.1.2',
+    hint: '这是原联调环境里的调整命令。调整后再次查看实际出口，避免把示例地址套到其他设备上。',
+    choices: [['复查出口', 'route'], ['出口正确，开始抓包', 'capture']],
+  },
+  capture: {
+    label: '抓包', title: '直连网口收到机器人的组播吗？', command: "sudo tcpdump -ni eth0 'udp and dst host 239.255.0.1'",
+    hint: '看源地址是否来自机器人。这个过滤器只观察此次使用的组播目标；单次抓不到包，仍需检查采样位置、方向和对端行为。',
+    choices: [['没抓到，隔离防火墙影响', 'firewall'], ['抓到了，节点仍为空', 'domain']],
+  },
+  firewall: {
+    label: '防火墙', title: '复测 Windows 防火墙是否影响发现', command: 'ros2 node list',
+    hint: '当时曾在隔离联调时短时停用 Windows 防火墙配置做对照。复用这个思路时，先查拦截日志，再对直连网口、机器人地址和实际 DDS 端口定向放行。',
+    choices: [['节点出现，复测业务通信', 'confirmed'], ['节点仍为空，检查双方配置', 'robot']],
+  },
+  robot: {
+    label: '发现', title: '回到两端，检查进程与发现配置', command: 'ros2 daemon status',
+    hint: '在有权限的设备上核对机器人运行模式、ROS2 节点是否正在运行，以及抓包位置。CLI daemon 状态只能说明其缓存进程的状态。',
+    choices: [['核对 Domain ID 与 DDS', 'domain'], ['重新选抓包点', 'capture']],
+  },
+  domain: {
+    label: '发现', title: '两端的 ROS_DOMAIN_ID 一致吗？', command: 'printenv ROS_DOMAIN_ID RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY',
+    hint: '核对启动节点的实际环境。Domain ID 一致后，继续核对 DDS 发现方式、绑定网卡和 ROS_LOCALHOST_ONLY。改变环境后也要确认 CLI daemon 使用了新配置。',
+    choices: [['修正后，以节点和业务复测', 'verify'], ['返回抓包', 'capture']],
+  },
+  confirmed: {
+    label: '验收', title: '实际恢复：节点可见，业务通信恢复', command: 'ros2 node list',
+    hint: '按经历记录，在放行相关 DDS UDP 通信后恢复。规则范围按当时环境确定，复用时按实际数据流重新核对。',
+    choices: [['从头演一遍', 'reachability']],
+  },
+  verify: {
+    label: '验收', title: '分别验证发现与业务', command: 'ros2 node list\nros2 topic list',
+    hint: '先检查目标节点和话题，再按原联调流程测试业务消息。节点出现在列表里，只完成了发现层的验证。',
+    choices: [['从头演一遍', 'reachability']],
+  },
+};
+
+function robotDiagnosis() {
+  return `<figure class="exhibit robot-exhibit" data-robot-case>
+    <div class="robot-map">
+      <header><span>故障入口</span><h2><code>ros2 node list</code> 为空</h2></header>
+      <ol class="robot-track" aria-label="排障层级">
+        <li data-robot-layer="链路">链路</li><li data-robot-layer="路由">路由</li><li data-robot-layer="抓包">抓包</li><li data-robot-layer="防火墙">防火墙</li><li data-robot-layer="发现">发现</li><li data-robot-layer="验收">验收</li>
+      </ol>
+      <section class="robot-step" aria-labelledby="robot-step-title">
+        <h3 id="robot-step-title" tabindex="-1"></h3><pre></pre><p></p><div class="robot-choices"></div>
+      </section>
+      <nav class="robot-history" aria-label="决策路径"></nav>
+    </div>
+    <figcaption><span>依据联调经历重绘 · 点击观测结果走下一支</span></figcaption>
+    <details class="robot-http"><summary>旁路检查 · HTTP API 代理</summary><p>单独检查 <code>HTTP_PROXY</code>、<code>HTTPS_PROXY</code>，按使用的客户端把机器人 IP 加入 <code>no_proxy</code>。此设置用于 HTTP 请求，DDS UDP 发现走自己的网络路径。</p></details>
+    <details class="robot-media"><summary>现场素材 · 仿真与灵犀 X2</summary><p>本机选取文件后即可投屏。素材随本节关闭清除，无需上传。</p>
+      <div class="robot-media-grid">
+        <section><label>仿真画面<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-robot-file="image"></label><img hidden alt="现场选择的仿真画面" data-robot-preview="image"><span class="robot-file-status" data-robot-status="image" role="status"></span></section>
+        <section><label>灵犀 X2 · 表情与 TTS<input type="file" accept="video/mp4,video/webm,video/quicktime" data-robot-file="video"></label><video hidden controls playsinline preload="metadata" data-robot-preview="video" aria-label="现场选择的灵犀 X2 表情和 TTS 视频"></video><span class="robot-file-status" data-robot-status="video" role="status"></span></section>
+      </div>
+    </details>
+  </figure>`;
+}
+
+function mountRobotDiagnosis(root) {
+  if (!root) return () => {};
+  const title = root.querySelector('#robot-step-title');
+  const command = root.querySelector('.robot-step pre');
+  const hint = root.querySelector('.robot-step p');
+  const choices = root.querySelector('.robot-choices');
+  const history = root.querySelector('.robot-history');
+  const layers = [...root.querySelectorAll('[data-robot-layer]')];
+  const media = new Map();
+  let path = ['reachability'];
+
+  function button(label, click, className = 'interview-button') {
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = className;
+    control.textContent = label;
+    control.addEventListener('click', click);
+    return control;
+  }
+
+  function render(moveFocus = false) {
+    const step = ROBOT_CHECKS[path.at(-1)];
+    title.textContent = step.title;
+    command.textContent = step.command;
+    hint.textContent = step.hint;
+    for (const layer of layers) {
+      if (layer.dataset.robotLayer === step.label) layer.setAttribute('aria-current', 'step');
+      else layer.removeAttribute('aria-current');
+    }
+    choices.replaceChildren(...step.choices.map(([label, id], index) => button(label, () => {
+      if (id === 'reachability') path = [id];
+      else if (path.includes(id)) path = path.slice(0, path.indexOf(id) + 1);
+      else path.push(id);
+      render(true);
+    }, index === 0 ? 'interview-primary' : 'interview-button')));
+    history.replaceChildren();
+    if (path.length > 1) {
+      history.append(button('上一步', () => { path.pop(); render(true); }), button('重走决策树', () => {
+        path = ['reachability'];
+        render(true);
+      }));
+    }
+    if (moveFocus) title.focus({ preventScroll: true });
+  }
+
+  for (const input of root.querySelectorAll('[data-robot-file]')) {
+    const kind = input.dataset.robotFile;
+    const preview = root.querySelector(`[data-robot-preview="${kind}"]`);
+    const status = root.querySelector(`[data-robot-status="${kind}"]`);
+    preview.addEventListener('error', () => {
+      preview.hidden = true;
+      status.textContent = kind === 'video' ? '浏览器无法播放此编码。可选 H.264 MP4 或 WebM。' : '浏览器无法读取这张图片。可选 PNG、JPEG 或 WebP。';
+    });
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      if (!file) return;
+      if (!(new RegExp(kind === 'image' ? '\\.(png|jpe?g|webp|gif)$' : '\\.(mp4|webm|mov)$', 'i')).test(file.name)) {
+        input.value = '';
+        status.textContent = '请选择支持的文件格式。';
+        return;
+      }
+      if (media.has(kind)) URL.revokeObjectURL(media.get(kind));
+      const url = URL.createObjectURL(file);
+      media.set(kind, url);
+      preview.src = url;
+      preview.hidden = false;
+      status.textContent = file.name;
+    });
+  }
+  render();
+  return () => { for (const url of media.values()) URL.revokeObjectURL(url); };
+}
+
 function mountInterviewTools(getProfile) {
   const dialog = document.getElementById('interview-dialog');
   const find = id => dialog.querySelector(`#${id}`);
@@ -1807,6 +2342,21 @@ function mountInterviewTools(getProfile) {
   const agent = mountInterviewAgent(dialog, review.saveResearch, id => {
     showPane('review');
     review.openRecord(id);
+  });
+  mountInterviewStudy(dialog, {
+    capture(question, actual, improvement) {
+      showPane('review');
+      review.captureStudy(question, actual, improvement);
+    },
+    prepareLookup(question) {
+      showPane('answer');
+      query.value = question;
+      category = 'all';
+      visibleCount = listPageSize;
+      renderTopics();
+      updateAnswers();
+      status.textContent = '先检查或修改题目，再点击“用问答 Agent 查输入的问题”。';
+    },
   });
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const categories = [
@@ -1838,17 +2388,18 @@ function mountInterviewTools(getProfile) {
   }
 
   function showPane(mode) {
-    const answering = mode === 'answer';
-    find('answer-pane').hidden = !answering;
-    find('review-pane').hidden = answering;
-    find('answer-tab').setAttribute('aria-pressed', answering);
-    find('review-tab').setAttribute('aria-pressed', !answering);
-    if (answering) {
+    for (const pane of ['answer', 'study', 'review']) {
+      find(`${pane}-pane`).hidden = pane !== mode;
+      find(`${pane}-tab`).setAttribute('aria-pressed', String(pane === mode));
+    }
+    if (mode !== 'answer') stopVoice();
+    if (mode === 'answer') {
       query.focus();
-    } else {
-      stopVoice();
+    } else if (mode === 'review') {
       review.refresh();
       find('review-form').querySelector('[name="question"]').focus();
+    } else {
+      find('study-title').focus();
     }
   }
 
@@ -2086,6 +2637,7 @@ function mountInterviewTools(getProfile) {
     questionList.children[firstNew]?.focus();
   });
   find('answer-tab').addEventListener('click', () => showPane('answer'));
+  find('study-tab').addEventListener('click', () => showPane('study'));
   find('review-tab').addEventListener('click', () => showPane('review'));
   askQuery.addEventListener('click', () => agent.start(query.value.trim()));
   dialog.addEventListener('close', stopVoice);
@@ -2122,6 +2674,8 @@ function mountInterviewTools(getProfile) {
   let company=read('project-room-company')==='physpace'?'physpace':'general';
   let profile = read('project-room-profile') === 'embedded' ? 'embedded' : 'agent';
   let feishuLink = validFeishu(read('project-room-feishu'));
+  let feishuAgent = validFeishu(read('project-room-feishu-agent'), 'agent');
+  let unmountRobot = () => {};
   let current=0;
   const agentPages=[
     {id:'workflow',name:'求职工作流',short:'求职',minutes:5,render:jobPage,notes:'<ul><li>从已经采集的一条岗位开始，打开原始 JD。</li><li>对照定制简历和已有评审产物，解释改动依据。</li><li>用 Hermes 的实际配置说明飞书工具如何接入。</li><li>当前是一个 Agent 按阶段评审。</li></ul>'},
@@ -2142,11 +2696,14 @@ function mountInterviewTools(getProfile) {
   const profiles = {agent: agentPages, embedded: embeddedPages};
   let pages = profiles[profile];
 
-  function validFeishu(value) {
+  function validFeishu(value, kind = 'base') {
     try {
       const url = new URL(value);
-      const trustedHost = url.hostname === 'feishu.cn' || url.hostname.endsWith('.feishu.cn');
-      if (trustedHost && url.protocol === 'https:' && !url.username && !url.password) return url.href;
+      const feishuHost = url.hostname === 'feishu.cn' || url.hostname.endsWith('.feishu.cn');
+      if (url.protocol !== 'https:' || url.username || url.password || url.port) return '';
+      if (kind === 'agent' && (feishuHost || url.hostname === 'bytedance.larkoffice.com')
+        && /^\/base\/agent\/\d+\/?$/.test(url.pathname)) return url.href;
+      if (kind === 'base' && feishuHost && /^\/base\/[a-z\d]+\/?$/i.test(url.pathname)) return url.href;
     } catch { /* An empty or malformed value is not a link. */ }
     return '';
   }
@@ -2173,15 +2730,21 @@ function mountInterviewTools(getProfile) {
   syncRoute();
   $('#company-view').value=company;
   $('#feishu-link').value = feishuLink;
+  $('#feishu-agent-link').value = feishuAgent;
   $('#feishu-form').addEventListener('submit', event => {
     event.preventDefault();
     const value = $('#feishu-link').value.trim();
+    const agentValue = $('#feishu-agent-link').value.trim();
     const url = validFeishu(value);
-    if (value && !url) { toast('请输入有效的 HTTPS 飞书链接。'); return; }
+    const agentUrl = validFeishu(agentValue, 'agent');
+    if (value && !url) { toast('请输入 HTTPS 飞书多维表格链接。'); $('#feishu-link').focus(); return; }
+    if (agentValue && !agentUrl) { toast('请输入 HTTPS 飞书 Agent 详情链接。'); $('#feishu-agent-link').focus(); return; }
     feishuLink = url;
+    feishuAgent = agentUrl;
     save('project-room-feishu', url);
+    save('project-room-feishu-agent', agentUrl);
     render();
-    toast(url ? '已设置飞书演示入口。' : '已清除飞书演示入口。');
+    toast(url || agentUrl ? '已保存到当前浏览器。' : '已清除飞书演示入口。');
   });
   function kicker(index,label,type){return `<div class="kicker"><span class="index">0${index}</span><span>${label}</span><span class="type">${type}</span></div>`;}
   function observations(items){return `<div class="observations">${items.map(([label,text])=>`<div class="observation"><span class="label">${label}</span><p>${text}</p></div>`).join('')}</div>`;}
@@ -2204,7 +2767,7 @@ function mountInterviewTools(getProfile) {
           <p class="intro">${esc(project.intro)}</p>
           <div class="result-line"><strong>${esc(resultLabel)}</strong><p>${esc(result)}</p></div>
         </section>
-        <figure class="exhibit">
+        ${project.id === 'embedded-robot' ? robotDiagnosis() : `<figure class="exhibit">
           <div class="embedded-visual">
             <h2>实现路径</h2>
             ${stageRoute(project.steps, `${project.name}实现路径`)}
@@ -2212,7 +2775,7 @@ function mountInterviewTools(getProfile) {
             ${photoButton}
           </div>
           <figcaption><span>依据项目记录绘制的流程示意</span></figcaption>
-        </figure>
+        </figure>`}
       </div>
       ${implementation(`<h3>实现与核对</h3>${observations(project.rows.slice(0, -1).map(row => row.map(esc)))}<p>${esc(project.detail)}</p>`, `<h3>讲解重点</h3>
         <ul>${project.notes.map(note => `<li>${esc(note)}</li>`).join('')}</ul>${sourceLink}${photoLink}`)}
@@ -2240,8 +2803,8 @@ function mountInterviewTools(getProfile) {
   ];
 
   function jobPage() {
-    const entry = feishuLink ? link(feishuLink, '打开求职表格', 'external')
-      : '<button type="button" class="interview-button" data-prepare-feishu>设置飞书演示入口</button>';
+    const baseEntry = feishuLink ? link(feishuLink, '打开岗位表', 'external') : '';
+    const agentEntry = feishuAgent ? link(feishuAgent, '打开飞书 Agent', 'external') : '';
     return `<article class="project project-visual-first">
       <section class="visual-heading">${kicker(1, '求职工作流', 'Hermes × 飞书')}
         <h1>一条 JD，如何变成<em>一份可评审的简历？</em></h1>
@@ -2264,9 +2827,10 @@ function mountInterviewTools(getProfile) {
             <div class="workflow-doc">评审建议<small>按阶段保留结论</small></div>
           </div>
         </div>
-        <figcaption><span>工作流示意 · 实际产物在飞书中查看</span>${entry}</figcaption>
+        <div class="feishu-exhibit-actions"><strong>现场查看</strong><div>${baseEntry}${agentEntry}<button type="button" class="interview-button" data-prepare-feishu>${feishuLink || feishuAgent ? '管理入口' : '设置飞书演示入口'}</button></div><small>飞书沿用登录权限。访问受限时可改用脱敏材料。</small></div>
+        <figcaption><span>Hermes 工作流示意。现场用同一条岗位记录核对 JD、定制简历和评审建议。</span></figcaption>
       </figure>
-      ${implementation(`<h3>我的工作</h3><p>设计材料流转和评审顺序，接入飞书工具。Hermes 提供 Agent 运行与工具机制。</p><p>${link(L.hermes, 'Hermes 工具文档 ↗')}</p>`, '<h3>现场展示</h3><p>在已采集的真实岗位里打开 JD、定制结果和评审建议，逐条核对修改依据。</p>')}
+      ${implementation(`<h3>我的工作</h3><p>设计材料流转和评审顺序，接入飞书工具。Hermes 提供 Agent 运行与工具机制。</p><p>${link(L.hermes, 'Hermes 工具文档 ↗')}</p>`, '<h3>核对飞书 Agent</h3><p>先打开岗位表和对应的 Agent，确认它可用的输入、工具和产物。它与 Hermes 工作流的调用关系待核对。</p>')}
     </article>`;
   }
 
@@ -2329,21 +2893,9 @@ function mountInterviewTools(getProfile) {
           <h1>能 ping 通，<br><em>节点却找不到。</em></h1>
           <div class="result-line"><strong>定位</strong><p>放行相关 DDS UDP 通信后，节点发现与业务通信恢复。</p></div>
         </section>
-        <figure class="exhibit">
-          <div class="technical-figure">
-            <div class="technical-figure-head"><h2>同一次联调，两个信号</h2></div>
-            <table class="signal-table">
-              <thead><tr><th scope="col">检查层</th><th scope="col">现象</th><th scope="col">后续检查</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">IP 可达</th><td>ping 通</td><td>路由</td></tr>
-                <tr><th scope="row">DDS 发现</th><td class="signal-fault">节点不可见</td><td>组播 · UDP · 防火墙</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <figcaption><span>简历经历复盘 · 现象对照</span></figcaption>
-        </figure>
+        ${robotDiagnosis()}
       </div>
-      ${implementation('<h3>排障与验收</h3><p>依次验证 IP 可达、DDS 节点发现和业务通信。该次环境排查使用的 UDP 范围为 7400–7520。</p>',
+      ${implementation('<h3>排障与验收</h3><p>先验证 IP 可达、再确认 DDS 节点发现，最后复测业务通信。UDP 7400–7520 是当时的现场范围。</p><p>' + link('https://docs.ros.org/en/humble/Concepts/Intermediate/About-Domain-ID.html', 'ROS2 Humble · Domain ID 与 UDP 端口 ↗') + '</p><p>' + link('https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules', 'Windows 防火墙规则 ↗') + '</p>',
         '<h3>同一项目中的交互设计</h3><p>商品位置查询使用预设位置索引。迎宾触发结合区域、距离与连续帧判断。</p>')}
     </article>`;
   }
@@ -2351,7 +2903,9 @@ function mountInterviewTools(getProfile) {
   function render() {
     const page = pages[current];
     const next = pages[current + 1];
+    unmountRobot();
     $('#main').innerHTML = page.render();
+    unmountRobot = mountRobotDiagnosis($('[data-robot-case]'));
     $('#main').scrollTop = 0;
     $('#profile-view').value = profile;
     $('.wordmark').href = `#${pages[0].id}`;
@@ -2410,7 +2964,7 @@ function mountInterviewTools(getProfile) {
     syncRoute();
     render();
   });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#settings').open=false;return;}if(document.querySelector('dialog[open]')||$('#settings').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable="true"]'))return;const k=e.key.toLowerCase();if(k===' '&&e.target.closest('button,a,summary'))return;if(['arrowright','pagedown',' '].includes(k)){e.preventDefault();go(current+1);}else if(['arrowleft','pageup'].includes(k)){e.preventDefault();go(current-1);}else if(k==='home'){e.preventDefault();go(0);}else if(k==='end'){e.preventDefault();go(pages.length-1);}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#settings').open=false;return;}if(document.querySelector('dialog[open]')||$('#settings').open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,video,[contenteditable="true"]'))return;const k=e.key.toLowerCase();if(k===' '&&e.target.closest('button,a,summary'))return;if(['arrowright','pagedown',' '].includes(k)){e.preventDefault();go(current+1);}else if(['arrowleft','pageup'].includes(k)){e.preventDefault();go(current-1);}else if(k==='home'){e.preventDefault();go(0);}else if(k==='end'){e.preventDefault();go(pages.length-1);}});
   let running=false,start=0,total=0;
   function tick(){const seconds=Math.floor((total+(running?performance.now()-start:0))/1000);$('#timer-display').textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;$('#timer-display').style.color=seconds>780?'var(--orange)':'';}
   $('#timer-start').addEventListener('click',()=>{if(running){total+=performance.now()-start;running=false;}else{start=performance.now();running=true;}$('#timer-start').textContent=running?'暂停':'继续';tick();});
