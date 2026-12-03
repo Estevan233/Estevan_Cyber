@@ -160,3 +160,19 @@ async def test_agent_handles_web_search_failure_gracefully() -> None:
     assert response.answer
     assert response.sources
 
+
+@pytest.mark.asyncio
+async def test_explicit_web_search_runs_when_local_score_is_high() -> None:
+    fake_web = FakeWebSearch(results=WEB_FIXTURES)
+    agent = KnowledgeAgent(
+        retriever=KeywordRetriever(sample_chunks()),
+        llm=FakeLLM(),
+        web_search=fake_web,
+        local_score_threshold=0.0,
+    )
+    question = "VPS 上部署 Hermes-agent Docker"
+    response = await agent.answer(AskRequest(question=question, force_web_search=True))
+    assert fake_web.calls == [question]
+    assert response.sources[0].source_type == "web"
+    assert any(source.source_type == "local" for source in response.sources)
+

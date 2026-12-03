@@ -60,15 +60,17 @@ class KnowledgeAgent:
     async def answer(self, request: AskRequest) -> AskResponse:
         session_id = request.session_id or f"session-{uuid.uuid4().hex[:12]}"
         trace_id = uuid.uuid4().hex
-        logger.info("trace=%s session=%s question=%r", trace_id, session_id, request.question)
+        logger.info("trace=%s question_length=%d", trace_id, len(request.question))
         results = self.retriever.search(request.question, limit=self.retriever_limit)
 
         max_score = max((r.score for r in results), default=0.0)
-        needs_web = self.web_search is not None and max_score < self.local_score_threshold
+        needs_web = self.web_search is not None and (
+            request.force_web_search or max_score < self.local_score_threshold
+        )
 
         web_results: list[WebSearchResult] = []
-        if needs_web:
-            logger.info("trace=%s local_score=%.2f below threshold, triggering web search", trace_id, max_score)
+        if needs_web and self.web_search is not None:
+            logger.info("trace=%s local_score=%.2f triggering web search", trace_id, max_score)
             loop = asyncio.get_running_loop()
             web_results = await loop.run_in_executor(None, self.web_search.search, request.question)
         else:
@@ -76,9 +78,14 @@ class KnowledgeAgent:
 
         local_sources = [_source_from_result(r) for r in results]
         web_snippets = [_source_from_result_web(wr) for wr in web_results]
-        all_sources = local_sources + web_snippets
-        all_sources.sort(key=lambda s: s.score, reverse=True)
-        all_sources = all_sources[:6]
+        all_sources = sorted(
+            local_sources + web_snippets,
+            key=lambda source: (
+                request.force_web_search and source.source_type == "web",
+                source.score,
+            ),
+            reverse=True,
+        )[:6]
 
         if not results and not web_results:
             answer = "在当前知识库和联网搜索结果中都没有找到足够相关的内容。换个问法试试。"

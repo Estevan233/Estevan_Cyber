@@ -49,8 +49,8 @@ class WebSearchClient:
                         score=r.get("score", 0.0),
                     )
                 )
-            logger.info("web search returned %d results for %r", len(results), question)
+            logger.info("web search returned %d results", len(results))
             return results
-        except Exception:
-            logger.warning("web search failed for %r", question, exc_info=True)
+        except Exception as exc:
+            logger.warning("web search failed: %s", type(exc).__name__)
             return []

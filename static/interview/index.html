@@ -17,11 +17,149 @@
 @media(max-width:1150px) and (min-width:901px){.site-header,.deck-footer{padding-left:4vw;padding-right:4vw}main{padding-left:4vw;padding-right:4vw}.project-grid{gap:4vw;grid-template-columns:.85fr 1.15fr}.food-grid{grid-template-columns:1fr 1fr;gap:5vw}#chapter-nav{gap:16px}#chapter-nav button .num{display:none}.page-actions{gap:17px}.location{margin-left:10px}.next{min-width:150px}.job-layer{grid-template-columns:40px 1fr;gap:12px}.workboard{padding:23px}.record-content{max-height:315px}.history-thumb{width:120px;flex-basis:120px}}
 @media(max-width:900px){body{grid-template-rows:62px minmax(0,1fr) 112px}.site-header{padding:0 24px;gap:14px}.wordmark{font-size:17px;gap:10px}.mark{width:15px;height:15px}.location{margin-left:auto;margin-right:0;gap:9px;font-size:10px}.location-rule{display:none}#section-number{font-size:9px}.settings>summary{font-size:11px;padding-left:0}.settings>summary span{margin-left:4px}.location #section-name{display:none}.settings-panel{top:44px;width:min(330px,calc(100vw - 30px))}main{padding:26px 24px 18px}.project-grid,.food-grid{grid-template-columns:1fr;gap:25px;align-items:start}.project-copy{padding:0}.kicker{margin-bottom:18px}h1{font-size:43px;line-height:1.25;margin-bottom:20px}.intro{font-size:16px;max-width:none;margin-bottom:22px}.observations{max-width:none;margin-bottom:20px}.observation{font-size:14px;padding:12px 0}.observation .label{flex-basis:55px}.exhibit{margin:0 0 10px}.workboard{min-height:0;padding:23px;box-shadow:5px 6px 0 #dfe2d8}.job-layer{grid-template-columns:39px 1fr;gap:12px;padding:15px 0}.job-layer h2{font-size:20px}.job-layer p{font-size:13px}.material-pills span{font-size:10px}.implementation{margin-top:18px}.implementation-content{grid-template-columns:1fr;gap:15px}.implementation p,.implementation li{font-size:13px}.record-content{max-height:none;padding:22px}.question{font-size:16px}.answer{font-size:14px}.record-toolbar{padding:14px 20px}.citation{padding:15px 20px}.exhibit figcaption{font-size:10px}.history-strip{gap:15px;margin-top:17px;padding-top:16px}.history-thumb{width:115px;flex-basis:115px}.history-strip h3{font-size:12px}.history-strip p{font-size:10px}.food-grid .exhibit{order:2}.phone-stage{min-height:510px}.phone-shot{height:470px}.food-logic{margin:18px 0 23px}.lab-board{min-height:0;padding:25px}.fault-line strong{font-size:22px}.discussion-grid{grid-template-columns:1fr;gap:25px;padding:0}.discussion-route .route-row{padding:18px 0}.discussion-note{padding:25px;margin:0 0 12px}.discussion-note h2{font-size:25px}.deck-footer{display:grid;grid-template-rows:42px 70px;padding:0 24px;gap:0}#chapter-nav{gap:0;justify-content:space-between;width:100%;align-items:center;border-bottom:1px solid var(--line)}#chapter-nav button{font-size:10px;gap:5px;padding:9px 0}#chapter-nav button .num{font-size:8px}.page-actions{justify-content:space-between}.next{min-width:190px;max-width:65vw;font-size:12px;padding:10px 16px}.previous{font-size:12px}.previous span{margin-left:7px}#toast{bottom:129px}.external{font-size:14px}.discussion-note p{font-size:14px}}
 @media(max-width:390px){.site-header{padding:0 18px}main{padding-left:18px;padding-right:18px}.deck-footer{padding:0 18px}.wordmark{font-size:16px}.site-header{gap:10px}.location{margin-left:auto}h1{font-size:38px}#chapter-nav button{font-size:9px}#chapter-nav button .num{display:none}.phone-shot{height:445px}.phone-stage{min-height:485px}}
-@media(prefers-reduced-motion:no-preference){.project{animation:appear .18s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+.project-visual-first {
+  max-width: 1130px;
+  justify-content: center;
+  gap: clamp(18px, 3vh, 36px);
+}
+.visual-heading h1 { margin: 0; max-width: 20em; }
+.visual-heading .kicker { margin-bottom: 14px; }
+.workflow-exhibit { margin: 0; }
+.workflow-map {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr 1fr;
+  align-items: stretch;
+  gap: clamp(20px, 4vw, 58px);
+  padding: clamp(18px, 3vw, 36px);
+  border-block: 1px solid var(--line);
+  background: var(--sheet);
+}
+.workflow-lane, .workflow-engine { position: relative; min-width: 0; }
+.workflow-map h2 { margin: 0 0 13px; font-size: clamp(19px, 2vw, 27px); }
+.workflow-map h2 small { display: block; color: var(--muted); font: 13px/1.5 var(--sans); }
+.workflow-doc { padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid #a46a41; font-weight: 650; }
+.workflow-doc + .workflow-doc { margin-top: 8px; }
+.workflow-doc small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.workflow-deliverables .workflow-doc { border-left-color: var(--green); background: #eef2e9; }
+.workflow-engine { padding: clamp(14px, 2vw, 25px); background: #26382f; color: #f8f4e8; border-top: 3px solid #a4ba95; }
+.workflow-engine h2 small { color: #c0cdbd; }
+.workflow-engine::before, .workflow-engine::after {
+  content: '→'; position: absolute; top: 52%; color: var(--green); font: 20px/1 var(--mono);
+  width: clamp(20px, 4vw, 58px); text-align: center; pointer-events: none;
+}
+.workflow-engine::before { right: 100%; }
+.workflow-engine::after { left: 100%; }
+.workflow-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+.workflow-switch button { padding: 5px 10px; color: #faf6eb; background: transparent; border: 1px solid #9eafa0; border-radius: 3px; }
+.workflow-switch button[aria-pressed="true"] { color: #202d25; background: #e8efdb; border-color: #e8efdb; }
+.workflow-engine p { margin: 12px 0 0; min-height: 3.5em; font-size: 14px; line-height: 1.6; }
+.technical-figure {
+  background: var(--sheet);
+  border-block: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 38px);
+}
+.technical-figure-head, .workflow-output {
+  display: flex;
+  align-items: center;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+}
+.technical-figure-head { justify-content: space-between; margin-bottom: 24px; }
+.technical-figure-head h2 { font-size: clamp(19px, 2.1vw, 29px); margin: 0; }
+.technical-figure-head > span { color: var(--muted); font-size: 14px; }
+.workflow-output { border-top: 1px solid var(--line); margin-top: 23px; padding-top: 17px; }
+.workflow-output span { color: var(--muted); font-size: 14px; }
+.workflow-exhibit figcaption { align-items: center; flex-wrap: wrap; }
+.project-visual-first > .implementation { margin-top: 0; }
+.stage-route {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 25px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.stage-route li { min-width: 0; position: relative; }
+.stage-route li + li::before {
+  content: '→';
+  position: absolute;
+  inset-inline-start: calc(-.5 * clamp(10px, 2vw, 25px));
+  top: 14px;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font: 14px var(--mono);
+}
+.stage-route details { border-top: 3px solid var(--green); background: var(--paper); }
+.stage-route details[open] { border-top-color: var(--orange); }
+.stage-route summary { padding: 14px 10px; font-size: clamp(14px, 1.6vw, 23px); font-weight: 650; cursor: pointer; }
+.stage-route p { margin: 0; padding: 0 12px 14px; font-size: 14px; line-height: 1.65; }
+.source-counts { margin: 24px 0 8px; max-width: 410px; }
+.source-counts > div { border-top: 1px solid var(--line); padding-block: 10px; }
+.source-counts dd { margin: 0; display: grid; grid-template-columns: 2.5rem 1fr; gap: 12px; align-items: center; }
+.source-counts dd strong { font: 2rem var(--mono); }
+.source-counts meter { width: 100%; height: 19px; }
+.source-counts meter::-webkit-meter-bar { background: #e7dfd0; border: 0; border-radius: 0; }
+.source-counts meter::-webkit-meter-optimum-value { background: var(--green); }
+.source-counts > div + div meter::-webkit-meter-optimum-value { background: var(--orange); }
+.figure-note { font-size: 13px; color: var(--muted); }
+.result-line { padding-top: 12px; border-top: 2px solid var(--green); max-width: 510px; }
+.result-line p { margin: 8px 0 0; }
+.decision-route { margin: 26px 0; }
+.decision-route div { display: grid; gap: 4px; padding: 13px 0; border-top: 1px solid var(--line); }
+.decision-route span { color: var(--muted); font-size: 13px; }
+.decision-route strong { font-size: clamp(15px, 1.5vw, 21px); }
+.signal-table { width: 100%; border-collapse: collapse; text-align: left; }
+.signal-table :is(th, td) { padding: 14px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.signal-table thead th { color: var(--muted); font-size: 13px; }
+.signal-table tbody td { font-size: clamp(15px, 1.6vw, 21px); }
+.signal-fault { color: var(--orange); font-weight: 700; }
+.embedded-visual .stage-route { margin-top: 12px; }
+.embedded-visual .hardware-photo { margin: 14px 0 0; }
+.timing-chart { margin: 18px 0 0; padding: 10px 12px; border: 1px solid var(--line); color: var(--ink); }
+.timing-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.timing-title h3 { font-size: 15px; margin: 0; }
+.timing-title small, .timing-axis { color: var(--muted); font-size: 11px; }
+.timing-axis { display: flex; justify-content: space-between; margin: 10px 0 0 84px; }
+.timing-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; align-items: center; padding-block: 5px; }
+.timing-row > strong { font-size: 12px; }
+.timing-track { display: flex; align-items: center; justify-content: space-between; border-block-end: 1px solid #a8b3a4; height: 12px; }
+.timing-track i { display: block; width: 2px; height: 100%; background: var(--green); }
+.timing-row-fast .timing-track i { background: var(--orange); }
+.implementation .image-button img { max-width: 100%; height: auto; }
+@media (max-width: 720px) {
+  .workflow-map { grid-template-columns: 1fr; gap: 20px; }
+  .workflow-lane { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .workflow-lane h2 { grid-column: 1 / -1; margin: 0; }
+  .workflow-doc + .workflow-doc { margin: 0; }
+  .workflow-engine::before, .workflow-engine::after { content: '↓'; left: calc(50% - 10px); width: 20px; right: auto; }
+  .workflow-engine::before { top: -22px; }
+  .workflow-engine::after { top: 100%; }
+  .workflow-engine p { min-height: 0; }
+}
+@media (max-width: 520px) {
+  .stage-route { grid-template-columns: 1fr; }
+  .stage-route li + li::before { content: none; }
+  .stage-route summary { min-height: 44px; }
+}
 .settings-panel{max-height:calc(100dvh - 110px);overflow:auto;scrollbar-width:thin}
 @media print{body{display:block;height:auto;background:white}.site-header,.deck-footer,.settings,dialog,#toast{display:none}main{padding:0;overflow:visible}.project{min-height:0}.project-grid{gap:30px}h1{font-size:40px}.workboard,.record-board{box-shadow:none}.implementation{display:none}.phone-stage{min-height:400px}.phone-shot{height:380px}}
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.agent-lookup { border-left: 3px solid var(--green); margin-top: 18px; padding: clamp(14px, 3vw, 24px); background: var(--paper); }
+.agent-lookup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px 16px; }
+.agent-lookup-head h3 { margin: 0; font-size: 1.14rem; }
+.agent-lookup-question { margin: 8px 0; font-weight: 600; }
+#agent-lookup-result > label { display: block; margin-top: 12px; font-weight: 600; }
+.agent-lookup textarea { display: block; width: 100%; resize: vertical; margin-top: 6px; padding: 9px; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); }
+.agent-lookup-sources { padding-left: 1.4rem; }
+.agent-lookup-sources a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+#ask-agent-query { margin-block: 4px 12px; }
+.review-search-label { display: block; margin: 20px 0 5px; }
+#review-search { width: 100%; padding: 8px 12px; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+.review-record-research { margin-block: 12px; }
+#review-research-editor > summary, .review-record-research > summary { cursor: pointer; font-weight: 600; }
+#review-research-editor textarea { width: 100%; margin-top: 8px; }
 :root { --paper: #f7f4ed; --sheet: #fffdf8; --ink: #2a2824; --muted: #655e54; --line: #e1d9cc; --orange: #a7452b; --pale: #f2dfd3; }
 .header-actions { display: flex; align-items: center; gap: 1.15rem; }
 .profile-control select, .assistant-trigger { font-size: .875rem; min-height: 2.55rem; border-radius: .4rem; padding: .4rem .8rem; white-space: nowrap; }
@@ -198,11 +336,23 @@
       </div>
     </form>
     <details class="voice-details" id="voice-details"><summary>口述设置</summary><p>在允许使用辅助工具的面试中，用麦克风复述问题。语音识别可能由浏览器的在线服务处理。页面只接收识别文本。</p><label><input type="checkbox" id="allow-voice"> 我已了解，允许为这次页面使用开启语音识别</label></details>
+    <p class="storage-note">点击查证会发送本题文字。保存的答案和复盘留在此浏览器。</p>
+    <button type="button" id="ask-agent-query" class="interview-button" hidden>用问答 Agent 查输入的问题</button>
     <div id="question-topics" class="question-topics" role="group" aria-label="题目分类"></div>
     <p id="answer-status" role="status" class="interview-status"></p>
     <div id="question-list" class="question-list" aria-label="常见面试问题"></div>
     <button type="button" id="more-questions" class="interview-button more-questions" hidden>再看一些题</button>
     <article id="answer-card" class="answer-card" hidden></article>
+    <section class="agent-lookup" id="agent-lookup" aria-labelledby="agent-lookup-heading" hidden>
+      <div class="agent-lookup-head">
+        <h3 id="agent-lookup-heading" tabindex="-1">联网查证</h3>
+        <a class="answer-source" href="https://api.estevancyber.net/docs#/default/ask_api_ask_post" target="_blank" rel="noopener noreferrer">API 文档 ↗</a>
+      </div>
+      <p id="agent-lookup-question" class="agent-lookup-question"></p>
+      <p id="agent-lookup-status" class="interview-status" role="status"></p>
+      <button type="button" id="agent-lookup-retry" class="interview-button" hidden>重新查证</button>
+      <div id="agent-lookup-result" hidden></div>
+    </section>
   </section>
   <section id="review-pane" aria-label="面试复盘" hidden>
     <p class="storage-note">记录保存在当前浏览器。导出后可以在其他设备查看。</p>
@@ -210,8 +360,15 @@
       <label>面试问题<input name="question" required maxlength="240" placeholder="例如：重连后怎样处理重复命令？"></label>
       <label>当时怎么答<textarea name="actual" maxlength="2000" rows="2"></textarea></label>
       <label>下次补什么<textarea name="improvement" maxlength="2000" rows="2"></textarea></label>
+      <details id="review-research-editor"><summary>查证答案</summary>
+        <label class="visually-hidden" for="review-research-answer">编辑查证答案</label>
+        <textarea id="review-research-answer" name="researchAnswer" maxlength="12000" rows="5"></textarea>
+        <button type="button" class="interview-button" id="review-clear-research">清空答案</button>
+      </details>
       <div class="review-actions"><button type="submit" class="interview-primary">保存记录</button><button type="button" class="interview-button" id="review-export">导出 Markdown</button></div>
     </form>
+    <label for="review-search" class="review-search-label">查找复盘</label>
+    <input type="search" id="review-search" placeholder="按问题、答案或来源搜索" autocomplete="off" maxlength="240">
     <p id="review-status" role="status" class="interview-status"></p>
     <div id="review-list" class="review-list"></div>
   </section>
@@ -1169,15 +1326,50 @@ bool hasCycle(struct ListNode *head) {
   }
 ];
 
+function interviewSources(items) {
+  const sources = [];
+  const seen = new Set();
+  for (const item of Array.isArray(items) ? items : []) {
+    if (!item || typeof item.title !== 'string' || typeof item.url !== 'string' || item.url.length > 1000) continue;
+    let url;
+    try { url = new URL(item.url); } catch { continue; }
+    if (url.protocol !== 'https:' || url.username || url.password || seen.has(url.href)) continue;
+    seen.add(url.href);
+    sources.push({ title: item.title.trim().slice(0, 160) || url.hostname, url: url.href, source_type: item.source_type === 'web' ? 'web' : 'local' });
+    if (sources.length === 6) break;
+  }
+  return sources;
+}
+
+function appendInterviewSources(parent, sources) {
+  if (!sources.length) return;
+  const list = document.createElement('ul');
+  list.className = 'agent-lookup-sources';
+  for (const source of sources) {
+    const row = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = `${source.source_type === 'web' ? '联网' : '站内'} · ${source.title}`;
+    row.append(link);
+    list.append(row);
+  }
+  parent.append(list);
+}
+
 function mountInterviewReview(dialog, getProfile) {
   const form = dialog.querySelector('#review-form');
   const list = dialog.querySelector('#review-list');
   const status = dialog.querySelector('#review-status');
   const exportButton = dialog.querySelector('#review-export');
+  const search = dialog.querySelector('#review-search');
+  const researchEditor = dialog.querySelector('#review-research-editor');
   const fields = {
     question: form.elements.namedItem('question'),
     actual: form.elements.namedItem('actual'),
-    improvement: form.elements.namedItem('improvement')
+    improvement: form.elements.namedItem('improvement'),
+    researchAnswer: form.elements.namedItem('researchAnswer')
   };
   const storageKey = 'interview-review-v1';
   const limit = 100;
@@ -1241,6 +1433,7 @@ function mountInterviewReview(dialog, getProfile) {
     form.reset();
     fields.question.setCustomValidity('');
     form.removeAttribute('data-editing');
+    researchEditor.open = false;
   }
 
   function beginEdit(record) {
@@ -1249,6 +1442,8 @@ function mountInterviewReview(dialog, getProfile) {
     fields.question.value = record.question;
     fields.actual.value = record.actual;
     fields.improvement.value = record.improvement;
+    fields.researchAnswer.value = typeof record.research?.answer === 'string' ? record.research.answer : '';
+    researchEditor.open = Boolean(fields.researchAnswer.value);
     fields.question.setCustomValidity('');
     fields.actual.focus();
     announce('正在编辑旧记录。提交后更新该条记录，不会新增；选择其他题目可开始新记录。');
@@ -1256,10 +1451,14 @@ function mountInterviewReview(dialog, getProfile) {
 
   function render() {
     list.replaceChildren();
-    const visible = visibleRecords();
-    exportButton.disabled = visible.length === 0;
+    const profileRecords = visibleRecords();
+    const term = search.value.trim().normalize('NFKC').toLowerCase();
+    const visible = profileRecords.filter(record => !term || [record.question, record.actual, record.improvement,
+      record.research?.answer, ...interviewSources(record.research?.sources).map(source => source.title)]
+      .some(value => typeof value === 'string' && value.normalize('NFKC').toLowerCase().includes(term)));
+    exportButton.disabled = profileRecords.length === 0;
     if (!visible.length) {
-      addText(list, 'p', '当前方向暂无复盘。填写问题、实际回答与改进点，保存在此浏览器中。', 'review-empty');
+      addText(list, 'p', term ? '没有匹配的复盘记录。' : '当前方向暂无复盘。', 'review-empty');
       return;
     }
     visible.slice().reverse().forEach(record => {
@@ -1276,11 +1475,20 @@ function mountInterviewReview(dialog, getProfile) {
       addText(card, 'p', record.actual || '尚未补写', 'review-record-answer');
       addText(card, 'strong', '改进要点');
       addText(card, 'p', record.improvement || '尚未补写', 'review-record-answer');
+      if (typeof record.research?.answer === 'string' && record.research.answer) {
+        const details = addText(card, 'details', '', 'review-record-research');
+        addText(details, 'summary', '查看查证答案');
+        addText(details, 'p', record.research.answer, 'review-record-answer');
+        appendInterviewSources(details, interviewSources(record.research.sources));
+      }
       const actions = document.createElement('div');
       actions.className = 'review-record-actions';
       const editButton = addText(actions, 'button', '编辑补写');
       editButton.type = 'button';
       editButton.addEventListener('click', () => beginEdit(record));
+      const exportRecord = addText(actions, 'button', '导出本条');
+      exportRecord.type = 'button';
+      exportRecord.addEventListener('click', () => downloadRecords(record.id));
       const deleteButton = addText(actions, 'button', '删除');
       deleteButton.type = 'button';
       deleteButton.addEventListener('click', () => {
@@ -1313,6 +1521,7 @@ function mountInterviewReview(dialog, getProfile) {
       return;
     }
     const entry = {
+      ...records[index],
       id: index >= 0 ? records[index].id : makeId(),
       date: index >= 0 ? records[index].date : new Date().toISOString(),
       profile: index >= 0 ? records[index].profile : currentProfile(),
@@ -1320,6 +1529,9 @@ function mountInterviewReview(dialog, getProfile) {
       actual: fields.actual.value.trim(),
       improvement: fields.improvement.value.trim()
     };
+    const answer = fields.researchAnswer.value.trim();
+    if (answer) entry.research = { answer, sources: interviewSources(records[index]?.research?.sources) };
+    else delete entry.research;
     if (index >= 0) entry.updatedAt = new Date().toISOString();
     const next = records.slice();
     if (index >= 0) next[index] = entry;
@@ -1332,10 +1544,35 @@ function mountInterviewReview(dialog, getProfile) {
   });
 
   fields.question.addEventListener('input', () => fields.question.setCustomValidity(''));
+  search.addEventListener('input', render);
+  dialog.querySelector('#review-clear-research').addEventListener('click', () => {
+    fields.researchAnswer.value = '';
+    fields.researchAnswer.focus();
+    announce('答案草稿已清空。保存后应用这次修改。');
+  });
 
-  exportButton.addEventListener('click', () => {
+  function saveResearch(question, answer, sources, existingId) {
+    if (!readRecords()) return { error: '浏览器存储不可用。请先复制答案。' };
+    const index = existingId ? records.findIndex(record => record.id === existingId && record.profile === currentProfile()) : -1;
+    if (existingId && index === -1) return { error: '这条记录已被删除，可以重新保存一条。', removed: true };
+    if (index === -1 && records.length >= limit) return { error: '复盘已满 100 条。请先导出备份并腾出空间。' };
+    const timestamp = new Date().toISOString();
+    const entry = index >= 0 ? { ...records[index], updatedAt: timestamp }
+      : { id: makeId(), date: timestamp, profile: currentProfile(), question, actual: '', improvement: '' };
+    entry.research = { answer, sources: interviewSources(sources) };
+    const next = records.slice();
+    if (index >= 0) next[index] = entry;
+    else next.push(entry);
+    if (!persist(next)) return { error: '无法保存。答案仍在编辑框中，可以先复制。' };
+    render();
+    return { id: entry.id };
+  }
+
+  exportButton.addEventListener('click', () => downloadRecords());
+
+  function downloadRecords(id) {
     if (!readRecords()) return;
-    const visible = visibleRecords();
+    const visible = visibleRecords().filter(record => !id || record.id === id);
     render();
     if (!visible.length) {
       announce('当前方向没有可导出的记录。');
@@ -1365,6 +1602,8 @@ function mountInterviewReview(dialog, getProfile) {
         '### 改进要点',
         '',
         paragraphs(record.improvement),
+        ...(record.research?.answer ? ['', '### 查证答案', '', paragraphs(record.research.answer), '',
+          ...interviewSources(record.research.sources).map(source => `- ${escapeMarkdown(source.title)} <${source.url}>`)] : []),
         ''
       ])
     ].join('\n');
@@ -1374,7 +1613,8 @@ function mountInterviewReview(dialog, getProfile) {
       url = URL.createObjectURL(new Blob(['\uFEFF', content], { type: 'text/markdown;charset=utf-8' }));
       link = document.createElement('a');
       link.href = url;
-      link.download = 'interview-review-' + currentProfile().replace(/[^a-z0-9_-]/gi, '-') + '-' + new Date().toISOString().slice(0, 10) + '.md';
+      const scope = id ? `note-${id.replace(/[^a-z0-9_-]/gi, '-').slice(0, 36)}` : currentProfile().replace(/[^a-z0-9_-]/gi, '-');
+      link.download = 'interview-review-' + scope + '-' + new Date().toISOString().slice(0, 10) + '.md';
       link.hidden = true;
       document.body.appendChild(link);
       link.click();
@@ -1385,7 +1625,7 @@ function mountInterviewReview(dialog, getProfile) {
       if (link) link.remove();
       if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-  });
+  }
 
   function refresh() {
     const loaded = readRecords();
@@ -1406,8 +1646,149 @@ function mountInterviewReview(dialog, getProfile) {
     announce('已填入问题。补写实际回答和改进点后提交，保存到当前方向的本地复盘。');
   }
 
+  function openRecord(id) {
+    if (editingId === id) return;
+    if (Object.values(fields).some(field => field.value.trim())) {
+      announce('当前还有复盘草稿。新答案已保存，可在下方搜索并打开。');
+      return;
+    }
+    const record = records.find(item => item.id === id && item.profile === currentProfile());
+    if (record) {
+      beginEdit(record);
+      fields.researchAnswer.focus();
+    }
+  }
+
   refresh();
-  return { capture, refresh };
+  return { capture, refresh, saveResearch, openRecord };
+}
+
+function mountInterviewAgent(dialog, saveResearch, openRecord) {
+  const panel = dialog.querySelector('#agent-lookup');
+  const question = dialog.querySelector('#agent-lookup-question');
+  const status = dialog.querySelector('#agent-lookup-status');
+  const retry = dialog.querySelector('#agent-lookup-retry');
+  const result = dialog.querySelector('#agent-lookup-result');
+  const maxAnswerLength = 12_000;
+  let pending = null;
+  let currentQuestion = '';
+
+  function reset() {
+    pending?.abort();
+    pending = null;
+    currentQuestion = '';
+    question.textContent = '';
+    status.textContent = '';
+    panel.hidden = true;
+    retry.hidden = true;
+    result.hidden = true;
+    result.replaceChildren();
+  }
+
+  function showResult(payload, askedQuestion) {
+    const items = Array.isArray(payload.sources) ? payload.sources : [];
+    const sources = interviewSources([...items.filter(item => item?.source_type === 'web'),
+      ...items.filter(item => item?.source_type !== 'web')]);
+    const label = document.createElement('label');
+    label.htmlFor = 'agent-answer-draft';
+    label.textContent = '答案草稿';
+    const editor = document.createElement('textarea');
+    editor.id = 'agent-answer-draft';
+    editor.rows = 7;
+    editor.maxLength = maxAnswerLength;
+    editor.value = payload.answer.trim().slice(0, maxAnswerLength);
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'interview-primary';
+    save.textContent = '保存到复盘';
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'interview-button';
+    open.textContent = '打开这条复盘';
+    open.hidden = true;
+    const actions = document.createElement('div');
+    actions.className = 'answer-actions';
+    actions.append(save, open);
+    let recordId = null;
+    save.addEventListener('click', () => {
+      const draft = editor.value.trim();
+      if (!draft) {
+        status.textContent = '写入要保留的答案后再保存。';
+        editor.focus();
+        return;
+      }
+      const saved = saveResearch(askedQuestion, draft, sources, recordId);
+      if (saved.error) {
+        status.textContent = saved.error;
+        if (saved.removed) {
+          recordId = null;
+          open.hidden = true;
+          save.textContent = '保存到复盘';
+        }
+        return;
+      }
+      recordId = saved.id;
+      open.hidden = false;
+      save.textContent = '更新已存答案';
+      status.textContent = '已保存到此浏览器的复盘。';
+    });
+    open.addEventListener('click', () => openRecord(recordId));
+    result.replaceChildren(label, editor);
+    if (sources.length) appendInterviewSources(result, sources);
+    result.append(actions);
+    result.hidden = false;
+    status.textContent = sources.some(source => source.source_type === 'web')
+      ? '已返回联网来源。核对并编辑答案后即可保存。'
+      : '这次没有可打开的联网来源。请结合题库要点核对。';
+  }
+
+  async function run() {
+    const askedQuestion = currentQuestion;
+    const request = new AbortController();
+    pending = request;
+    retry.hidden = true;
+    status.textContent = '正在检索资料并生成答案…';
+    const timeout = setTimeout(() => request.abort(), 55_000);
+    try {
+      const response = await fetch('https://api.estevancyber.net/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'omit',
+        redirect: 'error',
+        body: JSON.stringify({ question: askedQuestion, force_web_search: true }),
+        signal: request.signal,
+      });
+      if (!response.ok) throw new Error('lookup failed');
+      const data = await response.json();
+      if (typeof data?.answer !== 'string' || !data.answer.trim()) throw new Error('empty answer');
+      if (pending === request) showResult(data, askedQuestion);
+    } catch {
+      if (pending !== request) return;
+      status.textContent = location.protocol === 'file:'
+        ? '本地文件可能受浏览器跨域限制。在线演示页可直接联网查证。'
+        : '暂时没拿到回答。原题和题库要点仍可查看，稍后可重新查证。';
+      retry.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+      if (pending === request) pending = null;
+    }
+  }
+
+  function start(text) {
+    const clean = text.trim().slice(0, 240);
+    if (!clean) return;
+    if (clean !== currentQuestion) {
+      reset();
+      currentQuestion = clean;
+      question.textContent = clean;
+    }
+    panel.hidden = false;
+    dialog.querySelector('#agent-lookup-heading').focus();
+    if (!pending && result.hidden) void run();
+  }
+
+  retry.addEventListener('click', () => { if (!pending && currentQuestion) void run(); });
+  return { start, reset };
 }
 
 function mountInterviewTools(getProfile) {
@@ -1422,6 +1803,11 @@ function mountInterviewTools(getProfile) {
   const voiceButton = find('speak-question');
   const allowVoice = find('allow-voice');
   const review = mountInterviewReview(dialog, getProfile);
+  const askQuery = find('ask-agent-query');
+  const agent = mountInterviewAgent(dialog, review.saveResearch, id => {
+    showPane('review');
+    review.openRecord(id);
+  });
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const categories = [
     ['all', '全部'], ['c', 'C 与链表'], ['shell', 'Shell'], ['algorithms', 'LeetCode'],
@@ -1467,6 +1853,7 @@ function mountInterviewTools(getProfile) {
   }
 
   function showAnswer(question, { moveFocus = false } = {}) {
+    if (selectedQuestion !== question.id) agent.reset();
     selectedQuestion = question.id;
     for (const button of questionList.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.question === question.id));
@@ -1496,7 +1883,11 @@ function mountInterviewTools(getProfile) {
     }
     const actions = document.createElement('div');
     actions.className = 'answer-actions';
-    actions.append(record);
+    const ask = element('button', '问答 Agent 查证', 'interview-button');
+    ask.type = 'button';
+    ask.title = '发送这道题给问答 Agent，在当前页返回结果';
+    ask.addEventListener('click', () => agent.start(question.question));
+    actions.append(record, ask);
     if (question.source) {
       const url = new URL(question.source.url);
       if (url.protocol === 'https:') {
@@ -1557,11 +1948,15 @@ function mountInterviewTools(getProfile) {
     if (topicSearch) matches = questions.filter(question => questionCategory(question) === topicSearch);
     else if (input) matches = questions.map(question => ({question, score: matchScore(input, question)}))
       .filter(match => match.score > 0).sort((a, b) => b.score - a.score).map(match => match.question);
-    if (!preserveSelection) selectedQuestion = null;
+    if (!preserveSelection) {
+      selectedQuestion = null;
+      agent.reset();
+    }
     questionList.replaceChildren();
     more.hidden = matches.length <= visibleCount;
+    askQuery.hidden = !query.value.trim();
     if (!matches.length) {
-      status.textContent = '没有匹配的题目。可切到“全部”，或试试指针、管道、206 等关键词。';
+      status.textContent = '题库没有匹配项。可以换个关键词，或用问答 Agent 查证。';
       answerCard.hidden = true;
       return;
     }
@@ -1692,7 +2087,9 @@ function mountInterviewTools(getProfile) {
   });
   find('answer-tab').addEventListener('click', () => showPane('answer'));
   find('review-tab').addEventListener('click', () => showPane('review'));
+  askQuery.addEventListener('click', () => agent.start(query.value.trim()));
   dialog.addEventListener('close', stopVoice);
+  dialog.addEventListener('close', agent.reset);
   document.getElementById('open-interview').addEventListener('click', () => {
     find('interview-profile').textContent = getProfile() === 'embedded' ? '嵌入式软件' : 'Agent 工程';
     query.value = '';
@@ -1796,8 +2193,7 @@ function mountInterviewTools(getProfile) {
     const photo = D.hardware[project.id];
     const photoButton = photo ? `<button type="button" class="image-button hardware-photo" data-image="${project.id}" aria-label="放大${esc(photo.title)}">
       <img src="${photo.data}" alt="${esc(photo.title)}"><span>${esc(photo.caption)}<br>点击放大</span></button>` : '';
-    const stages = project.steps.map(([title]) => `<span>${esc(title)}</span>`).join('');
-    const steps = project.steps.map(([title, description]) => `<li><strong>${esc(title)}</strong><span>${esc(description)}</span></li>`).join('');
+    const [resultLabel, result] = project.rows[project.rows.length - 1];
     const sourceLink = project.link ? `<p>${link(project.link.url, esc(project.link.label))}</p>` : '';
     const photoLink = photo ? `<p>${link(photo.source, '参考图来源')}</p>` : '';
     return `<article class="project">
@@ -1806,26 +2202,151 @@ function mountInterviewTools(getProfile) {
           ${kicker(index + 1, esc(project.name), esc(project.stack))}
           <h1>${esc(project.title)}</h1>
           <p class="intro">${esc(project.intro)}</p>
-          ${observations(project.rows.map(row => row.map(esc)))}
+          <div class="result-line"><strong>${esc(resultLabel)}</strong><p>${esc(result)}</p></div>
         </section>
         <figure class="exhibit">
           <div class="embedded-visual">
-            ${photoButton}
             <h2>实现路径</h2>
-            <div class="embedded-route" aria-hidden="true">${stages}</div>
-            <ol class="embedded-steps">${steps}</ol>
+            ${stageRoute(project.steps, `${project.name}实现路径`)}
+            ${project.id === 'esp32' ? heartbeatChart() : ''}
+            ${photoButton}
           </div>
           <figcaption><span>依据项目记录绘制的流程示意</span></figcaption>
         </figure>
       </div>
-      ${implementation(`<h3>实现与核对</h3><p>${esc(project.detail)}</p>`, `<h3>讲解重点</h3>
+      ${implementation(`<h3>实现与核对</h3>${observations(project.rows.slice(0, -1).map(row => row.map(esc)))}<p>${esc(project.detail)}</p>`, `<h3>讲解重点</h3>
         <ul>${project.notes.map(note => `<li>${esc(note)}</li>`).join('')}</ul>${sourceLink}${photoLink}`)}
     </article>`;
   }
-  function jobPage(){return `<article class="project"><div class="project-grid"><section class="project-copy">${kicker(1,'求职工作流','Hermes × 飞书')}<h1>从一条岗位，<br><em>到一份定制简历。</em></h1><p class="intro">选定已采集的岗位后，对照 JD 与原始经历，得到一份定制简历和一组评审建议。</p>${observations([['输入','岗位要求与原始经历分别保留。'],['实现','Hermes 负责运行，飞书承接岗位与产物。'],['结果','定制简历和评审建议回到同一条工作流。']])}${feishuLink ? link(feishuLink,'打开求职表格','external') : '<button type="button" class="interview-button" data-prepare-feishu>设置飞书演示入口</button>'}</section><figure class="exhibit"><div class="workboard"><div class="board-heading"><span>求职自动化与简历定制</span><span class="small">工作流示意</span></div><div class="job-layer"><span class="layer-index">01 / 收集</span><div><h2>岗位与 JD</h2><p>每天定时采集，沉淀到飞书多维表格。</p><div class="material-pills"><span>岗位信息</span><span>原始要求</span></div></div></div><div class="job-layer"><span class="layer-index">02 / 定制</span><div><h2>JD × 原始简历</h2><p>调整项目重点和表达，经历仍需有依据。</p><div class="material-pills"><span>输入材料</span><span>定制简历</span></div></div></div><div class="job-layer"><span class="layer-index">03 / 评审</span><div><h2>按阶段检查，再整理建议</h2><p>HR、面试官、职业规划是同一 Agent 的评审视角。</p><div class="material-pills"><span>岗位匹配</span><span>风险检查</span><span>修改建议</span></div></div></div></div><figcaption><span>流程说明；真实岗位与产物在飞书中展示。</span><span class="source-label">单 Agent · 分阶段</span></figcaption></figure></div>${implementation('<h3>应用与框架的分工</h3><p>应用工作集中在任务组织、飞书接入、材料流转和评审步骤；模型运行与工具机制由 Hermes 提供。</p><p>'+link(L.hermes,'Hermes 工具文档 ↗')+'</p>','<h3>现场材料</h3><p>选一条已经采集的岗位，展示原始 JD、对应简历、评审结果及可用的调用记录。飞书保留原访问范围，由本人登录。</p><p>本页没有保存私有表格截图，示意图不代替运行记录。</p>')}</article>`;}
-  function knowledgePage(){const r=D.rag;const first=r.sources.find(s=>s.source_type==='local');const answer=r.answer.split('\n\n').slice(0,2).join('\n\n');return `<article class="project"><div class="project-grid"><section class="project-copy">${kicker(2,'知识库问答','FastAPI · DeepSeek · Tavily')}<h1>这次回答，<br><em>引用了哪篇文章？</em></h1><p class="intro">先检索站内资料，再组织回答。把来源与回答一起交给用户，资料不足时可以联网补充。</p>${observations([['看结果','一次实际请求，回答与来源一并返回。'],['看取舍','关键词检索先跑通链路，复杂检索留给评测决定。']])}${link(L.ask,'打开在线问答','external')}<div class="history-strip"><button class="history-thumb" data-image="history" aria-label="放大历史问答界面"><img src="${D.assets.history.data}" alt="历史问答界面：本地资料不足时给出明确提示"></button><div><h3>资料不足时，怎样说清楚</h3><p>历史界面 · 点击放大<br>与右侧保存的实际响应分开呈现。</p></div></div></section><figure class="exhibit"><div class="record-board"><div class="record-toolbar"><span><span class="record-dot"></span>一次真实问答</span><span>回答节选</span></div><div class="record-content"><p class="question">${esc(r.question)}</p><p class="answer">${esc(answer)}</p></div><div class="citation"><span class="citation-number">[1]</span><div>${link(first.url,esc(first.title)+' ↗')}<small>站内来源 · 可回到原文检查</small></div></div></div><figcaption><span>2026-11-06 保存的响应；不是实时生成动画。</span><span class="source-label">POST /api/ask</span></figcaption></figure></div>${implementation('<h3>检索与生成的边界</h3><p>公开代码按关键词计分，在配置的条件下联网。模型异常时会提示并保留已有来源。</p>'+code(0),'<h3>检查记录</h3><p>本次请求 HTTP 200，耗时约 12.5 秒；返回 4 个本地分块、2 个联网结果。本地分块来自同一篇文章，界面展示了其中一个原文入口。</p><p>当时健康检查为 9 份文档、30 个分块。单次检查不代表长期可用性或全部异常分支。</p><pre>trace_id: '+esc(r.traceId)+'</pre><p>'+link(L.docs,'API 文档 ↗')+'</p><details><summary>完整响应与全部来源</summary><pre>'+esc(JSON.stringify({answer:r.answer,sources:r.sources,trace_id:r.traceId},null,2))+'</pre></details>')}</article>`;}
-  function foodPage(){return `<article class="project"><div class="project-grid food-grid"><section class="project-copy">${kicker(3,'饭卜卜','餐食推荐小程序')}<h1>理解偏好交给模型，<br><em>基础推荐保留规则。</em></h1><p class="intro">从“给几个人、想怎么吃”到一份餐盘。自然语言理解与基础推荐分开承担职责。</p><div class="food-logic"><div><small>模型这一侧</small>把自然语言偏好解析成结构化信息。</div><div><small>业务这一侧</small>按规则完成基础推荐，模型不可用时仍有路径。</div></div><p class="intro" style="font-size:14px;margin-bottom:23px">人数与用餐偏好进入输入，输出是一份可查看的推荐餐盘。</p>${link(L.food,'查看工程记录','external')}</section><figure class="exhibit"><div class="phone-stage">${imageButton('food','饭卜卜实际推荐界面')}<span class="photo-note">点击查看原图</span></div><figcaption><span>公开项目原始截图，未生成或改写界面内容。</span><span class="source-label">420 × 879</span></figcaption></figure></div>${implementation('<h3>可用性边界</h3><p>公开项目文档明确说明：模型不可用时，基础规则推荐不受影响。这里展示职责划分与真实界面，不将测试数量当成质量结论。</p>'+code(4),'<h3>图像来源</h3><p>'+link(D.assets.food.source,'公开仓库中的原图 ↗')+'</p><p>截图展示家庭偏好、活动量、推荐按钮与餐盘。</p>')}</article>`;}
-  function robotPage(){return `<article class="project"><div class="project-grid"><section class="project-copy">${kicker(4,'Agi-Guardian','ROS2 · DDS 排障复盘')}<h1>能 ping 通，<br><em>节点却找不到。</em></h1><p class="intro">跨端联调时，IP 可达与 ROS2 节点发现给出了不同结果。继续往协议与主机策略查，而不是停在网络“通了”。</p>${observations([['排查','路由 → DDS 发现与组播 → 防火墙流量。'],['定位','Windows 防火墙阻断相关 UDP 通信。'],['验收','修复后检查节点发现和业务通信恢复。']])}</section><figure class="exhibit"><div class="lab-board"><div class="lab-label"><span>联调问题复盘</span><span>现象 → 定位</span></div><div class="fault-line"><span>基础网络</span><strong>ping 可达</strong></div><div class="fault-line"><span>应用发现</span><strong class="fault">节点不可见</strong></div><p class="lab-note">同一台设备的两种信号，指向不同层次。<br><b>检查 DDS 与 UDP 流量</b>，再定位主机防火墙。</p><p class="lab-code">该次环境：UDP 7400–7520</p></div><figcaption><span>经历复盘提要，不是终端日志或实机截图。</span><span class="source-label">依据简历材料</span></figcaption></figure></div>${implementation('<h3>为什么 ping 不够</h3><p>ICMP 可达不等于 DDS 组播、发现配置与业务通信链路都正常。排障需要把每一层的成功条件分开。</p><p>端口范围是该次环境记录，不是所有 ROS2 系统的通用配置。</p>','<h3>同一项目中的确定性边界</h3><p>商品位置查询使用预设位置索引；迎宾触发结合区域、距离与连续帧判断。</p><p>本次没有取得可用的实物照片或实机日志，因此保留复盘说明，不以其他机器人图片替代。</p>')}</article>`;}
+
+  function stageRoute(stages, label) {
+    return `<ol class="stage-route" aria-label="${esc(label)}">
+      ${stages.map(([title, description]) => `<li><details name="project-stage"><summary>${esc(title)}</summary><p>${esc(description)}</p></details></li>`).join('')}
+    </ol>`;
+  }
+
+  function heartbeatChart() {
+    return `<figure class="timing-chart">
+      <div class="timing-title"><h3>通信心跳周期</h3><small>项目记录 · 时序示意</small></div>
+      <div class="timing-axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20 秒</span></div>
+      <div class="timing-row" aria-label="MQTT 每 10 秒一次"><strong>MQTT</strong><div class="timing-track" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <div class="timing-row timing-row-fast" aria-label="WebSocket 每 5 秒一次"><strong>WebSocket</strong><div class="timing-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </figure>`;
+  }
+
+  const jobStages = [
+    ['01 定制', '用 JD 确定表达重点，每项经历回到原始材料核对。'],
+    ['02 评审', '同一个 Agent 依次检查岗位匹配、面试追问和职业规划。'],
+  ];
+
+  function jobPage() {
+    const entry = feishuLink ? link(feishuLink, '打开求职表格', 'external')
+      : '<button type="button" class="interview-button" data-prepare-feishu>设置飞书演示入口</button>';
+    return `<article class="project project-visual-first">
+      <section class="visual-heading">${kicker(1, '求职工作流', 'Hermes × 飞书')}
+        <h1>一条 JD，如何变成<em>一份可评审的简历？</em></h1>
+      </section>
+      <figure class="exhibit workflow-exhibit">
+        <div class="workflow-map" aria-label="岗位 JD 与原始简历进入同一个 Agent，输出定制简历和评审建议">
+          <div class="workflow-lane">
+            <h2>输入 <small>飞书资料</small></h2>
+            <div class="workflow-doc">岗位 JD<small>岗位要求</small></div>
+            <div class="workflow-doc">原始简历<small>经历依据</small></div>
+          </div>
+          <section class="workflow-engine">
+            <h2>Hermes <small>单 Agent</small></h2>
+            <div class="workflow-switch" role="group" aria-label="选择处理阶段">${jobStages.map(([label], index) => `<button type="button" data-job-stage="${index}" aria-pressed="${index === 0}">${esc(label)}</button>`).join('')}</div>
+            <p id="job-stage-detail" aria-live="polite">${esc(jobStages[0][1])}</p>
+          </section>
+          <div class="workflow-lane workflow-deliverables">
+            <h2>产物 <small>写回原记录</small></h2>
+            <div class="workflow-doc">定制简历<small>按岗位调整表达</small></div>
+            <div class="workflow-doc">评审建议<small>按阶段保留结论</small></div>
+          </div>
+        </div>
+        <figcaption><span>工作流示意 · 实际产物在飞书中查看</span>${entry}</figcaption>
+      </figure>
+      ${implementation(`<h3>我的工作</h3><p>设计材料流转和评审顺序，接入飞书工具。Hermes 提供 Agent 运行与工具机制。</p><p>${link(L.hermes, 'Hermes 工具文档 ↗')}</p>`, '<h3>现场展示</h3><p>在已采集的真实岗位里打开 JD、定制结果和评审建议，逐条核对修改依据。</p>')}
+    </article>`;
+  }
+
+  function knowledgePage() {
+    const { rag } = D;
+    const local = rag.sources.filter(source => source.source_type === 'local');
+    const web = rag.sources.filter(source => source.source_type === 'web');
+    const source = local[0];
+    const firstParagraph = rag.answer.split('\n\n').find(part => part.trim()) || '';
+    const firstSentence = firstParagraph.match(/^[^。！？]+[。！？]/)?.[0] || firstParagraph;
+    return `<article class="project">
+      <div class="project-grid evidence-grid">
+        <section class="project-copy">${kicker(2, '知识库问答', 'FastAPI · DeepSeek · Tavily')}
+          <h1>沿着引用，<br><em>找到回答的依据</em></h1>
+          <dl class="source-counts" aria-label="该次请求返回的来源条目">
+            <div><dt>站内分块</dt><dd><strong>${local.length}</strong><meter value="${local.length}" max="${rag.sources.length}" aria-label="站内分块 ${local.length} 条"></meter></dd></div>
+            <div><dt>联网结果</dt><dd><strong>${web.length}</strong><meter value="${web.length}" max="${rag.sources.length}" aria-label="联网结果 ${web.length} 条"></meter></dd></div>
+          </dl>
+          <p class="figure-note">单次保存的响应 · 站内分块来自同一篇文章</p>
+          ${link(L.ask, '打开在线问答', 'external')}
+        </section>
+        <figure class="exhibit">
+          <div class="record-board">
+            <div class="record-toolbar"><strong>真实响应</strong><span>2026-11-06 保存</span></div>
+            <div class="record-content"><p class="question">${esc(rag.question)}</p><p class="answer">${esc(firstSentence)}</p></div>
+            ${source ? `<div class="citation"><span class="citation-number">[1]</span><div>${link(source.url, esc(source.title) + ' ↗')}<small>站内原文</small></div></div>` : ''}
+          </div>
+          <figcaption><span>回答节选与实际来源</span><span class="source-label">POST /api/ask</span></figcaption>
+        </figure>
+      </div>
+      ${implementation(`<h3>检索顺序</h3><p>先按关键词检索站内资料。相关性不足时，按配置联网补充。</p>${code(0)}<p>${link(L.docs, '接口文档 ↗')}</p>`, `<h3>检查记录</h3><p>该次请求 HTTP 200，约 12.5 秒。</p><details><summary>完整响应与来源</summary><pre>${esc(JSON.stringify({answer: rag.answer, sources: rag.sources, trace_id: rag.traceId}, null, 2))}</pre></details><details><summary>历史问答界面</summary>${imageButton('history', '知识库问答历史界面')}</details>`)}
+    </article>`;
+  }
+  function foodPage() {
+    return `<article class="project"><div class="project-grid food-grid">
+      <section class="project-copy">
+        ${kicker(3, '饭卜卜', '餐食推荐小程序')}
+        <h1>模型负责读懂偏好，<br><em>规则负责推荐。</em></h1>
+        <div class="decision-route" aria-label="两种情况下的推荐路径">
+          <div><span>模型可用</span><strong>自然语言 → 结构化偏好 → 餐盘</strong></div>
+          <div><span>模型不可用</span><strong>已填写偏好 → 基础规则 → 餐盘</strong></div>
+        </div>
+        ${link(L.food, '查看工程记录', 'external')}
+      </section>
+      <figure class="exhibit">
+        <div class="phone-stage">${imageButton('food', '饭卜卜实际推荐界面')}</div>
+        <figcaption><span>公开项目原始截图 · 点击放大</span></figcaption>
+      </figure>
+      </div>
+      ${implementation('<h3>降级证据</h3><p>公开项目文档记录了模型不可用时基础规则推荐的行为。</p>' + code(4),
+        '<h3>复核界面</h3><p>' + link(D.assets.food.source, '公开仓库中的原图 ↗') + '</p>')}
+    </article>`;
+  }
+
+  function robotPage() {
+    return `<article class="project">
+      <div class="project-grid">
+        <section class="project-copy">
+          ${kicker(4, 'Agi-Guardian', 'ROS2 · DDS 排障复盘')}
+          <h1>能 ping 通，<br><em>节点却找不到。</em></h1>
+          <div class="result-line"><strong>定位</strong><p>放行相关 DDS UDP 通信后，节点发现与业务通信恢复。</p></div>
+        </section>
+        <figure class="exhibit">
+          <div class="technical-figure">
+            <div class="technical-figure-head"><h2>同一次联调，两个信号</h2></div>
+            <table class="signal-table">
+              <thead><tr><th scope="col">检查层</th><th scope="col">现象</th><th scope="col">后续检查</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">IP 可达</th><td>ping 通</td><td>路由</td></tr>
+                <tr><th scope="row">DDS 发现</th><td class="signal-fault">节点不可见</td><td>组播 · UDP · 防火墙</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption><span>简历经历复盘 · 现象对照</span></figcaption>
+        </figure>
+      </div>
+      ${implementation('<h3>排障与验收</h3><p>依次验证 IP 可达、DDS 节点发现和业务通信。该次环境排查使用的 UDP 范围为 7400–7520。</p>',
+        '<h3>同一项目中的交互设计</h3><p>商品位置查询使用预设位置索引。迎宾触发结合区域、距离与连续帧判断。</p>')}
+    </article>`;
+  }
   function discussionPage(){const phy=company==='physpace';return `<article class="project"><div class="discussion-grid"><section class="discussion-intro">${kicker(5,'工程讨论',phy?'伏羲空间智能 · CAD':'下一步验证')}<h1>${phy?'换成 CAD，<br><em>先约定怎么验收。</em>':'先约定验收，<br><em>再增加复杂度。</em>'}</h1><p class="intro">${phy?'从已有工作流迁移到工业设计，值得复用的是工具契约与检查习惯。几何知识与工程约束，仍需单独验证。':'项目可以用不同模型和框架实现。接下来更值得讨论的是，什么结果算对，失败该怎样定位。'}</p><div class="discussion-route"><div class="route-row"><span class="route-number">01</span><div><h2>${phy?'输入与约束':'固定输入'}</h2><p>${phy?'把自然语言需求落到明确参数、约束与可检查条件。':'保留问题、材料与预期，避免每次用不同样例比较。'}</p></div></div><div class="route-row"><span class="route-number">02</span><div><h2>${phy?'工具与产物':'检查产物'}</h2><p>${phy?'明确 CAD 工具的输入、返回结果与可编辑模型。':'既看回答和建议，也看来源是否真正支撑结论。'}</p></div></div><div class="route-row"><span class="route-number">03</span><div><h2>${phy?'执行与校验':'保留失败'}</h2><p>${phy?'检查结果后再修正，让错误成为下一次执行的依据。':'记录工具错误与失败样例，再决定怎样改检索或编排。'}</p></div></div></div></section><aside class="discussion-note"><div class="note-top">${phy?'基于 SimpleCADAPI 公开资料':'可以继续追问'}</div><h2>${phy?'选一个小任务，<br>把产物和检查跑通。':'工具接进去了，<br>结果怎样才可信？'}</h2><p>${phy?'约定一个参数化建模任务、模型产物与客观检查。先观察执行与修正，再讨论更复杂的协作。':'为什么用单 Agent 分阶段？工具调用的输入和错误如何处理？检索来源怎样评价？这些问题可以回到具体实现里讨论。'}</p>${phy?link(L.cad,'查看官方项目','external'):'<span class="mini-label">求职流程 · 问答依据 · 推荐兜底</span>'}<p class="mini-label" style="margin:21px 0 0">${phy?'能力迁移讨论，不代表已有 CAD 项目成果。':'13 分钟主线结束，剩下时间用于技术交流。'}</p></aside></div>${implementation('<h3>材料口径</h3><p>Hermes 为单 Agent 分阶段；公开问答为关键词检索与联网补充。截图、历史响应、源码和讨论方案分别注明来源。</p><p>公司视角可在右上角“演示准备”切换。</p>','<h3>来源与复用</h3><p>'+link(L.cad,'SimpleCADAPI 官方仓库 ↗')+' · '+link(L.food,'餐食推荐公开项目 ↗')+' · '+link(L.docs,'问答接口文档 ↗')+'</p><p>飞书保留原有登录要求。</p>')}</article>`;}
   function render() {
     const page = pages[current];
@@ -1858,6 +2379,15 @@ function mountInterviewTools(getProfile) {
     const page = event.target.closest('[data-page]');
     if (page) { go(Number(page.dataset.page)); return; }
     if (event.target.closest('[data-prepare-feishu]')) { prepareFeishu(); return; }
+    const jobStage = event.target.closest('[data-job-stage]');
+    if (jobStage) {
+      const stage = jobStages[Number(jobStage.dataset.jobStage)];
+      $('#job-stage-detail').textContent = stage[1];
+      for (const choice of jobStage.parentElement.querySelectorAll('button')) {
+        choice.setAttribute('aria-pressed', String(choice === jobStage));
+      }
+      return;
+    }
     const button = event.target.closest('[data-image]');
     if (button) {
       const key = button.dataset.image;

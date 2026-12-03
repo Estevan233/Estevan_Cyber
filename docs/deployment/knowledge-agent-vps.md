@@ -18,7 +18,7 @@ DEEPSEEK_API_KEY=your_key_here
 DEEPSEEK_MODEL=deepseek-chat
 DEEPSEEK_BASE_URL=https://api.deepseek.com
 SITE_BASE_URL=https://blog.estevancyber.net
-ASK_AGENT_CORS_ORIGINS=https://blog.estevancyber.net,https://estevancyber.net
+ASK_AGENT_CORS_ORIGINS=https://blog.estevancyber.net,https://estevancyber.net,https://www.estevancyber.net,https://show.estevancyber.net,https://estevan-agent-showcase.adorableape1.chatgpt.site
 TAVILY_API_KEY=tvly-your_key_here
 ```
 
@@ -79,7 +79,7 @@ server {
 curl https://api.estevancyber.net/api/health
 curl -X POST https://api.estevancyber.net/api/ask \
   -H "Content-Type: application/json" \
-  -d '{"question":"Hermes Agent 怎么部署？","session_id":"smoke"}'
+  -d '{"question":"Hermes Agent 怎么部署？","session_id":"smoke","force_web_search":true}'
 ```
 
 Then open:

@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field, field_validator
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=1000)
     session_id: str | None = Field(default=None, max_length=120)
+    force_web_search: bool = Field(default=False, description="Run web search even when local sources are relevant.")
 
     @field_validator("question")
     @classmethod

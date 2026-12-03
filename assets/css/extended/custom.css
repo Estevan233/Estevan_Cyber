@@ -128,7 +128,7 @@ body:has(.ec-home) .header {
 }
 
 body:has(.ec-home) .header .logo a,
-body:has(.ec-home) .header .menu a,
+body:has(.ec-home) .header .menu > li > a,
 body:has(.ec-home) .header #menu .active,
 body:has(.ec-home) .header .theme-toggle {
   color: rgba(255, 255, 255, 0.88);
@@ -142,7 +142,7 @@ html.ec-curtain-scrolled body:has(.ec-home) .header {
 }
 
 html.ec-curtain-scrolled body:has(.ec-home) .header .logo a,
-html.ec-curtain-scrolled body:has(.ec-home) .header .menu a,
+html.ec-curtain-scrolled body:has(.ec-home) .header .menu > li > a,
 html.ec-curtain-scrolled body:has(.ec-home) .header #menu .active,
 html.ec-curtain-scrolled body:has(.ec-home) .header .theme-toggle {
   color: var(--ec-text);
@@ -1639,7 +1639,7 @@ html.ec-curtain-scrolled body:has(.ec-home) .header .theme-toggle {
   transition: background-color 120ms ease;
 }
 
-.menu .menu-dropdown__item:hover {
+.menu .menu-dropdown__item:is(:hover, :focus-visible) {
   color: var(--ec-accent-strong);
   background: var(--ec-accent-soft);
 }
@@ -1692,7 +1692,7 @@ html.ec-curtain-scrolled body:has(.ec-home) .header .theme-toggle {
   white-space: normal;
 }
 
-.menu .menu-dropdown__item:hover .menu-dropdown__desc {
+.menu .menu-dropdown__item:is(:hover, :focus-visible) .menu-dropdown__desc {
   color: var(--ec-accent-strong);
 }
 
